@@ -1180,7 +1180,8 @@ h2 {
   transform: translate(-50%, -50%);
   z-index: 0;
   pointer-events: none;
-  /* nessun filtro: su alcuni telefoni i filtri rendevano la luna quasi invisibile */
+  /* sfocata e morbida: si intuisce, non si impone */
+  filter: blur(3px);
   transition: opacity 0.5s ease;
 }
 
@@ -1191,11 +1192,11 @@ h2 {
 
 .cardMoon--phase1,
 .cardMoon--phase2 {
-  opacity: 0.95;
+  opacity: 0.42;
 }
 
 .cardMoon--phase3 {
-  opacity: 0.6;
+  opacity: 0.3;
 }
 
 /* Carta intensa coperta: la luna piena sale in alto, le scritte stanno sotto */
@@ -1203,7 +1204,7 @@ h2 {
   top: 33%;
   width: 230px;
   height: 230px;
-  opacity: 1;
+  opacity: 0.55;
 }
 
 .card--covered .cardCover {
@@ -1225,7 +1226,7 @@ h2 {
 
 /* Nelle carte riviste ("‹") la luna è più tenue, come il resto */
 .card--review .cardMoon {
-  opacity: 0.6;
+  opacity: 0.3;
 }
 
 /* --- Altri elementi con i colori del vecchio tema --- */
@@ -1286,7 +1287,7 @@ h2 {
   position: absolute;
   inset: 8%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 240, 210, 0.35) 0%, rgba(255, 240, 210, 0) 70%);
+  background: radial-gradient(circle, rgba(255, 240, 210, 0.25) 0%, rgba(255, 240, 210, 0) 70%);
   transform: scale(1.35);
   z-index: -1;
 }
