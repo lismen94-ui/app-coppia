@@ -1137,11 +1137,12 @@ h2 {
 
 /* L'intensità scritta in piccolo: "leggera", "media", "intensa" */
 .cardIntensity {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 2px;
   color: var(--moonIvory);
-  text-shadow: none;
+  text-shadow: 0 0 10px rgba(255, 240, 210, 0.5);
 }
 
 .cardMode {
@@ -1179,7 +1180,7 @@ h2 {
   transform: translate(-50%, -50%);
   z-index: 0;
   pointer-events: none;
-  filter: blur(2.5px) drop-shadow(0 0 40px rgba(255, 240, 210, 0.35));
+  filter: blur(1px) drop-shadow(0 0 30px rgba(255, 240, 210, 0.45));
   transition: opacity 0.5s ease;
 }
 
@@ -1190,12 +1191,12 @@ h2 {
 
 .cardMoon--phase1,
 .cardMoon--phase2 {
-  opacity: 0.4;
+  opacity: 0.7;
 }
 
 .cardMoon--phase3 {
-  opacity: 0.38;
-  filter: blur(2px) drop-shadow(0 0 60px rgba(255, 240, 210, 0.55));
+  opacity: 0.45;
+  filter: blur(1px) drop-shadow(0 0 50px rgba(255, 240, 210, 0.6));
 }
 
 /* Carta intensa coperta: la luna piena sale in alto, le scritte stanno sotto */
@@ -1203,7 +1204,7 @@ h2 {
   top: 33%;
   width: 230px;
   height: 230px;
-  opacity: 0.55;
+  opacity: 0.8;
 }
 
 .card--covered .cardCover {
@@ -1225,7 +1226,7 @@ h2 {
 
 /* Nelle carte riviste ("‹") la luna è più tenue, come il resto */
 .card--review .cardMoon {
-  opacity: 0.25;
+  opacity: 0.4;
 }
 
 /* --- Altri elementi con i colori del vecchio tema --- */
