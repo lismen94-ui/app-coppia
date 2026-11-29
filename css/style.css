@@ -994,3 +994,255 @@ h2 {
   font-size: 0.9rem;
   padding: 12px 8px;
 }
+
+.fakeControls .button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* =========================================================
+   TEMA "ROSA CIPRIA"
+   Questo blocco sta in fondo apposta: il CSS, a parità di regola,
+   applica l'ultima che legge. Così cambia l'aspetto senza toccare il resto.
+   Idea: una stanza di sera con la luce bassa. Fondo prugna, rosa polveroso,
+   aloni leggeri. Il logo al neon resta l'unica luce forte.
+   ========================================================= */
+:root {
+  --colorBackground: #1d0f19;
+  --colorSky: #3a1d30;          /* il centro più chiaro, in alto */
+  --colorSkyEdge: #120a10;      /* i bordi più scuri */
+  --colorSurface: #2b1626;
+  --cardTop: #3a1f33;
+  --cardBottom: #261322;
+  --colorText: #fbecf1;
+  --colorTextSoft: #d4b6c2;
+
+  /* Il rosa cipria e il suo compagno malva */
+  --rosePowder: #ffadc8;
+  --roseMauve: #e1a5e6;
+
+  /* Il colore della luna: avorio caldo */
+  --moonIvory: #f3e6cf;
+
+  /* I vecchi colori neon, usati in qualche angolo (fumetti, respiro, menu):
+     li facciamo diventare rosa e malva */
+  --neonAzure: #ffadc8;
+  --neonLilac: #e1a5e6;
+  --neonIndigo: #c99ad6;
+}
+
+/* Lo sfondo: una luce rosata in alto, che sfuma nel prugna scuro */
+body::before {
+  background:
+    radial-gradient(circle at 70% 18%, rgba(255, 160, 190, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 25% 82%, rgba(220, 150, 200, 0.10) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 25%, var(--colorSky) 0%, var(--colorBackground) 55%, var(--colorSkyEdge) 100%);
+}
+
+/* Le stelle restano, ma appena accennate */
+body::after {
+  opacity: 0.35;
+  animation: none;
+}
+
+/* Titoli: un carattere elegante, come un biglietto scritto a mano */
+.appTitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--colorText);
+  text-shadow: 0 0 24px rgba(255, 170, 200, 0.55);
+}
+
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  text-shadow: 0 0 18px rgba(255, 170, 200, 0.35);
+}
+
+.wipBadge {
+  border-color: rgba(255, 173, 200, 0.6);
+  color: var(--rosePowder);
+  box-shadow: 0 0 10px -4px var(--rosePowder);
+}
+
+/* --- Pulsanti --- */
+.button {
+  border-color: rgba(255, 210, 225, 0.14);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+/* Il pulsante principale: rosa cipria trasparente, con un alone morbido */
+.button--primary {
+  background: linear-gradient(90deg, rgba(255, 170, 195, 0.25), rgba(225, 165, 230, 0.22));
+  border-color: rgba(255, 190, 215, 0.5);
+  color: #fff0f5;
+  font-weight: 500;
+  box-shadow: 0 0 36px -6px rgba(255, 160, 200, 0.45);
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .button--primary:hover {
+    background: linear-gradient(90deg, rgba(255, 170, 195, 0.35), rgba(225, 165, 230, 0.3));
+  }
+}
+
+.button--ghost {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.button--outline {
+  border-color: rgba(255, 190, 215, 0.35);
+  background-color: rgba(58, 30, 50, 0.6);
+}
+
+/* --- La carta --- */
+.card {
+  border-radius: 30px;
+  background: linear-gradient(160deg, var(--cardTop), var(--cardBottom));
+  /* il bordo resta nel colore di chi legge, ma con un alone più leggero */
+  box-shadow: 0 0 44px -12px var(--colorCurrentPlayer);
+  /* più alta, così la luna ha spazio */
+  min-height: 420px;
+  /* isolation: tutto quello che sta dentro la carta (luna compresa) resta dentro */
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.card--together {
+  background:
+    linear-gradient(160deg, var(--cardTop), var(--cardBottom)) padding-box,
+    linear-gradient(135deg, var(--colorCurrentPlayer), var(--colorOtherPlayer)) border-box;
+  box-shadow:
+    -14px 0 36px -18px var(--colorCurrentPlayer),
+    14px 0 36px -18px var(--colorOtherPlayer);
+}
+
+/* Le domande: lo stesso carattere elegante del titolo */
+.cardText {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  /* un'ombra scura sotto le lettere: si leggono bene anche sopra la luna */
+  text-shadow: 0 1px 3px rgba(30, 10, 25, 0.9), 0 0 18px rgba(30, 10, 25, 0.9);
+}
+
+/* L'intensità scritta in piccolo: "leggera", "media", "intensa" */
+.cardIntensity {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--moonIvory);
+  text-shadow: none;
+}
+
+.cardMode {
+  border-color: rgba(255, 210, 225, 0.15);
+  background-color: rgba(255, 210, 225, 0.08);
+  color: #f7dde7;
+}
+
+/* Tutto il contenuto della carta sta SOPRA la luna */
+.cardHeader,
+.cardMode,
+.cardText,
+.cardHearts,
+.cardCover {
+  position: relative;
+  z-index: 1;
+}
+
+/* La copertura invece deve restare "assoluta" (sopra a tutta la carta) */
+.card--covered .cardCover {
+  position: absolute;
+}
+
+/* =========================================================
+   LA LUNA DIETRO LA CARTA
+   Falce = leggera, mezza luna = media, luna piena = intensa.
+   ========================================================= */
+.cardMoon {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: 260px;
+  height: 260px;
+  /* translate la sposta di metà della sua misura: così è centrata davvero */
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(2.5px) drop-shadow(0 0 40px rgba(255, 240, 210, 0.35));
+  transition: opacity 0.5s ease;
+}
+
+.cardMoon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.cardMoon--phase1,
+.cardMoon--phase2 {
+  opacity: 0.4;
+}
+
+.cardMoon--phase3 {
+  opacity: 0.38;
+  filter: blur(2px) drop-shadow(0 0 60px rgba(255, 240, 210, 0.55));
+}
+
+/* Carta intensa coperta: la luna piena sale in alto, le scritte stanno sotto */
+.card--covered .cardMoon {
+  top: 33%;
+  width: 230px;
+  height: 230px;
+  opacity: 0.55;
+}
+
+.card--covered .cardCover {
+  justify-content: flex-end;
+}
+
+.cardCoverTitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.7rem;
+  text-shadow: 0 1px 3px rgba(30, 10, 25, 0.9), 0 0 18px rgba(30, 10, 25, 0.9);
+}
+
+.cardCoverText {
+  color: #f2dbe5;
+  text-shadow: 0 1px 8px rgba(30, 10, 25, 0.9);
+}
+
+/* Nelle carte riviste ("‹") la luna è più tenue, come il resto */
+.card--review .cardMoon {
+  opacity: 0.25;
+}
+
+/* --- Altri elementi con i colori del vecchio tema --- */
+.listItem {
+  border-color: rgba(255, 190, 215, 0.15);
+}
+
+.filterButton--active {
+  border-color: var(--rosePowder);
+  box-shadow: 0 0 12px -4px var(--rosePowder);
+}
+
+.tutorialDot--active {
+  background-color: var(--rosePowder);
+  box-shadow: 0 0 8px var(--rosePowder);
+}
+
+.progressDot--current {
+  box-shadow: 0 0 8px var(--colorCurrentPlayer);
+}

@@ -25,16 +25,63 @@ const BONUS_MODE_LABELS = {
   guessOther: "🤝 Insieme",
 };
 
+// Il nome di ogni intensità, scritto piccolo in alto a destra sulla carta
+const INTENSITY_NAMES = {
+  1: "leggera",
+  2: "media",
+  3: "intensa",
+};
+
 /**
- * Trasforma l'intensità (1, 2, 3) nei pallini: ●○○, ●●○, ●●●.
- * .repeat(n) ripete un testo n volte: "●".repeat(2) → "●●"
+ * Trasforma l'intensità (1, 2, 3) in una parola: leggera, media, intensa.
  * @param {number} intensity
  * @returns {string}
  */
 function formatIntensity(intensity) {
-  const filledDots = "●".repeat(intensity);
-  const emptyDots = "○".repeat(3 - intensity);
-  return filledDots + emptyDots;
+  return INTENSITY_NAMES[intensity];
+}
+
+/**
+ * Disegna la luna dietro la carta.
+ * 1 = falce sottile, 2 = mezza luna, 3 = luna piena. 0 = niente luna.
+ * Il disegno è un SVG (un'immagine fatta di forme) scritto come testo.
+ * @param {number} intensity
+ */
+function drawCardMoon(intensity) {
+  const moonBox = document.getElementById("cardMoon");
+  moonBox.className = "cardMoon";
+
+  if (intensity === 0) {
+    moonBox.innerHTML = "";
+    return;
+  }
+  moonBox.classList.add("cardMoon--phase" + intensity);
+
+  // Il disco della luna: una sfumatura color avorio
+  const gradient =
+    '<defs><radialGradient id="moonLight" cx="45%" cy="40%" r="65%">' +
+    '<stop offset="0" stop-color="#fffaf0"/>' +
+    '<stop offset="0.7" stop-color="#f3e6cf"/>' +
+    '<stop offset="1" stop-color="#e8d6b8"/>' +
+    "</radialGradient>" +
+    // La "maschera" toglie un pezzo di cerchio: così nasce la falce
+    '<mask id="moonCrescent"><rect width="300" height="300" fill="white"/>' +
+    '<circle cx="80" cy="140" r="118" fill="black"/></mask></defs>';
+
+  let shape = "";
+  if (intensity === 1) {
+    shape = '<circle cx="150" cy="150" r="120" fill="url(#moonLight)" mask="url(#moonCrescent)"/>';
+  } else if (intensity === 2) {
+    // Mezzo cerchio: un arco da sopra a sotto, chiuso con una linea dritta
+    shape = '<path d="M150 30 A120 120 0 0 1 150 270 Z" fill="url(#moonLight)"/>';
+  } else {
+    shape = '<circle cx="150" cy="150" r="120" fill="url(#moonLight)"/>';
+  }
+
+  // Il contorno appena visibile del disco intero: si intuisce la luna anche quando è falce
+  const outline = '<circle cx="150" cy="150" r="120" fill="none" stroke="rgba(255,245,225,0.12)" stroke-width="1.5"/>';
+
+  moonBox.innerHTML = '<svg viewBox="0 0 300 300">' + gradient + outline + shape + "</svg>";
 }
 
 /**
@@ -67,11 +114,12 @@ function renderCard(card, kind) {
 
   document.getElementById("cardLevel").textContent = getCardHeaderLabel(card, kind);
 
-  // Le carte di riscaldamento e la carta finale non mostrano i pallini
+  // Le carte di riscaldamento e la carta finale non mostrano l'intensità né la luna
   const showsIntensity = kind === "question" && !card.isFinal;
   document.getElementById("cardIntensity").textContent = showsIntensity
     ? formatIntensity(card.intensity)
     : "";
+  drawCardMoon(showsIntensity ? card.intensity : 0);
 
   // textContent (e non innerHTML) inserisce il testo così com'è:
   // è più sicuro, perché non interpreta eventuali simboli come codice HTML.
@@ -381,10 +429,10 @@ const TUTORIAL_STEPS = [
   {
     title: "Quanto è profonda",
     text:
-      "I pallini in alto sulla carta dicono quanto va a fondo la domanda:\n\n" +
-      "●○○  leggera\n" +
-      "●●○  più personale\n" +
-      "●●●  intensa\n\n" +
+      "La luna dietro la carta dice quanto va a fondo la domanda:\n\n" +
+      "Falce di luna  leggera\n" +
+      "Mezza luna  più personale\n" +
+      "Luna piena  intensa\n\n" +
       "Le carte intense arrivano coperte: decidete voi se scoprirle o metterle in sospeso.",
   },
   {
@@ -414,7 +462,7 @@ const TUTORIAL_STEPS = [
       "‹ in alto a sinistra\nPer rivedere le carte già giocate stasera.\n\n" +
       "I puntini in alto\nQuante carte mancano alla fine della serata.\n\n" +
       "? in alto a destra\nPer rileggere questa guida durante il gioco.\n\n" +
-      "Un dubbio su una carta? Toccate le scritte (il livello, i pallini, l'etichetta): " +
+      "Un dubbio su una carta? Toccate le scritte (il livello, l'intensità, l'etichetta): " +
       "compare una piccola spiegazione.",
   },
 ];
@@ -564,7 +612,7 @@ let tooltipTimer = null;
  */
 function getExplanation(part, card, kind) {
   if (part === "intensity") {
-    return "I pallini dicono quanto va a fondo la domanda: ●○○ leggera, ●●○ più personale, ●●● intensa.";
+    return "La luna dietro la carta dice quanto va a fondo la domanda: falce = leggera, mezza luna = più personale, luna piena = intensa.";
   }
 
   if (part === "mode") {

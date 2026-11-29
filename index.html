@@ -5,7 +5,7 @@
   <!-- Dice al telefono di usare la larghezza reale dello schermo (senza questo, su mobile tutto apparirebbe minuscolo) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Colore della barra del browser su Android: lo stesso dello sfondo, così l'app sembra "a tutto schermo" -->
-  <meta name="theme-color" content="#0e1238">
+  <meta name="theme-color" content="#1d0f19">
   <title>Luna</title>
 
   <!-- PWA: il "biglietto da visita" dell'app (nome, icone, colori) per installarla sul telefono -->
@@ -91,6 +91,9 @@
 
     <!-- La carta: i testi vengono riempiti dalla funzione renderCard() in js/ui.js -->
     <article id="card" class="card">
+      <!-- La luna dietro la carta: la sua fase dice quanto è profonda la domanda.
+           Il disegno lo crea il JavaScript (funzione drawCardMoon in js/ui.js) -->
+      <div id="cardMoon" class="cardMoon" aria-hidden="true"></div>
       <div class="cardHeader">
         <p id="cardLevel" class="cardLevel"></p>
         <p id="cardIntensity" class="cardIntensity"></p>
@@ -105,10 +108,9 @@
         <button id="heartSecond" class="heartButton" aria-label="Preferita (secondo colore)"></button>
       </div>
 
-      <!-- Copertura delle carte intense (●●●): si vede solo quando la carta ha la classe "card--covered" -->
+      <!-- Copertura delle carte intense (luna piena): si vede solo quando la carta ha la classe "card--covered" -->
       <div class="cardCover">
-        <p class="cardCoverIntensity">●●●</p>
-        <p class="cardCoverTitle">Carta intensa</p>
+                <p class="cardCoverTitle">Carta intensa</p>
         <p class="cardCoverText">Ve la sentite di scoprirla?</p>
         <div class="buttonGroup">
           <button id="buttonRevealCard" class="button button--primary">Scopri</button>
