@@ -46,7 +46,7 @@ const DEEP_MOOD_INTENSE_CHANCE = 0.75;   // serata "Pronti ad andare a fondo"
 // Qui teniamo tutte le carte, una volta caricate.
 // All'inizio sono array vuoti: si riempiono con loadAllCards().
 const deck = {
-  questions: [], // le 150 domande (Q001–Q150)
+  questions: [], // le 170 domande (Q001–Q170; Q150 è la carta finale)
   warmups: [],   // le 50 carte di riscaldamento (R01–R50)
   bonuses: [],   // le 50 carte bonus (B01–B50)
 };

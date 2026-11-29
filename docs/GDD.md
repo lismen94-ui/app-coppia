@@ -12,7 +12,7 @@ Non ci sono punteggi, vincitori o timer.
 Tutti i testi sono **neutri rispetto al genere**: niente "lui/lei" né maschili generici riferiti alle persone. Si usano "l'altra persona", "a turno", "voi due", "insieme", "ve la sentite".
 
 ## 2. Spiegazioni: solo quando servono, solo se le chiedete
-- **La prima volta** che si preme "Nuova serata": solo **2 schede** (un benvenuto; chi legge chiede, chi ascolta risponde) → la scelta dei colori → il patto → si gioca (la presentazione di Specchio non c'è più al primo avvio).
+- **La prima volta** che si preme "Nuova serata": **3 schede obbligatorie**, senza "Salta" (un benvenuto; chi legge chiede, chi ascolta risponde; **i tre pulsanti sotto la carta**: Fatto passa, Metti in sospeso, ⋯ Altro, con il disegno dei pulsanti) → la scelta dei colori → il patto → si gioca (la presentazione di Specchio non c'è più al primo avvio).
 - **Dalla seconda serata** "Nuova serata" parte subito, senza ripassare dai colori (si cambiano dalle Impostazioni).
 - **Alla primissima carta**, una volta sola, un fumetto discreto: "toccate le scritte sulla carta per sapere cosa significano; il «?» riapre la guida".
 - **Fumetti a richiesta**: toccando il nome del livello, i pallini o l'etichetta (🗣️/🤝/🔮) compare una piccola spiegazione. Sparisce da sola dopo 5 secondi o toccando altrove. Nessun pop-up si apre da solo durante il gioco.
@@ -28,7 +28,7 @@ Tutti i testi sono **neutri rispetto al genere**: niente "lui/lei" né maschili 
 ## 3. Categorie
 | Categoria | Stato |
 |---|---|
-| Insieme da tempo | Versione 1 (150 domande) |
+| Insieme da tempo | Versione 1 (170 domande: 150 + 20 leggere aggiunte in Radici e Rifugio) |
 | Ci stiamo conoscendo | Futura |
 | Momento difficile | Futura |
 
@@ -95,6 +95,8 @@ Anche "Chiudi la serata" a metà porta al rituale di chiusura.
 - Prima della prima carta di Radici compare la schermata **"Regole del cuore"**: ascolta senza difenderti · non esiste una risposta giusta · ogni carta si può mettere in sospeso · quello che viene detto qui, resta qui.
 - Ogni carta ●●● compare **coperta**, con "Carta intensa — siete pronti a scoprirla?" e due pulsanti: **Scopri** / **Mettila in sospeso**.
 - Dopo una ●●● arriva una carta bonus **🌙 Un momento di calma**, PRIMA di passare il telefono: la fa chi ha letto la domanda, cioè chi ha appena ascoltato la risposta.
+
+- Chi aveva già visto la guida vecchia vede **una volta** la scheda dei tre pulsanti prima della serata successiva.
 
 ## 8a. La schermata di gioco
 - In alto: «‹» (carte precedenti), **i puntini della serata** (uno per carta: 3 di riscaldamento + 10 domande; quello di adesso nel colore di chi legge), «?» (guida).

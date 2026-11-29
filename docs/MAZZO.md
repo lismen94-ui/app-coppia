@@ -115,6 +115,19 @@ Testi originali. Legenda:
 99. ●●○ 🔮 In cosa ho più bisogno di te, anche se non lo ammetterei mai?
 100. ●●● 🎯 Se questa fosse l'ultima conversazione sincera per molto tempo, cosa vorresti assolutamente dirmi?
 
+*Carte leggere aggiunte (momenti di respiro dentro Radici):*
+
+151. ●○○ 🎯 Qual è un profumo che ti riporta subito all'infanzia?
+152. ●○○ 🔮 Qual era il mio gioco preferito durante l'infanzia?
+153. ●○○ 🤝 A turno, raccontate un piatto di famiglia che vorreste cucinare insieme.
+154. ●○○ 🎯 Qual è un posto della tua infanzia in cui ti piacerebbe portarmi?
+155. ●○○ 🎯 Che lavoro sognavi di fare quando avevi dieci anni?
+156. ●○○ 🔮 Quale canzone mi riporta alla mia adolescenza?
+157. ●○○ 🎯 Da chi della tua famiglia hai preso qualcosa di bello? Cosa?
+158. ●○○ 🤝 A turno, dite un viaggio che sognate di fare almeno una volta nella vita.
+159. ●○○ 🎯 Quale piccola tradizione di casa tua vorresti portare anche nella nostra?
+160. ●○○ 🔮 Se potessi rivivere un giorno qualsiasi del mio passato, quale sceglierei?
+
 ## Livello 3 — Rifugio
 
 101. ●●○ 🎯 Cosa ti fa sentire al sicuro con me, anche nei giorni peggiori?
@@ -166,6 +179,19 @@ Testi originali. Legenda:
 147. ●●● 🎯 Cosa significa per te scegliermi ogni giorno?
 148. ●●○ 🎯 Cosa ti porti via dalla conversazione di stasera?
 149. ●●● 🤝 Guardatevi negli occhi. A turno, completate la frase: «Mi riconosco in te quando…»
+*Carte leggere aggiunte (momenti di respiro dentro Rifugio):*
+
+161. ●○○ 🎯 Qual è il tuo angolo preferito di casa, e perché?
+162. ●○○ 🔮 Cosa mi rimette di buon umore quando la giornata va storta?
+163. ●○○ 🤝 A turno, descrivete la domenica perfetta da passare insieme.
+164. ●○○ 🎯 Quale mia abitudine ti fa sorridere, anche se non lo dici?
+165. ●○○ 🎯 Cosa ti piacerebbe fare insieme più spesso, anche solo dieci minuti al giorno?
+166. ●○○ 🔮 Qual è il mio modo preferito di ricevere coccole?
+167. ●○○ 🤝 A turno, dite una piccola cosa che l'altra persona ha fatto questa settimana e che vi ha fatto piacere.
+168. ●○○ 🎯 Se la nostra casa avesse un profumo, quale sarebbe?
+169. ●○○ 🎯 Qual è un ricordo di noi due che ti scalda quando ci pensi?
+170. ●○○ 🔮 Quale piccolo gesto mi fa sentire a mio agio con te?
+
 150. ✨ **Carta finale** 🤝 Avete attraversato tutto il mazzo. A turno, senza fretta, raccontate cosa avete scoperto di nuovo sulla persona che avete accanto, in questo viaggio.
 
 ---

@@ -900,6 +900,96 @@
     "isFinal": false
   },
   {
+    "id": "Q151",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "self",
+    "text": "Qual è un profumo che ti riporta subito all'infanzia?",
+    "isFinal": false
+  },
+  {
+    "id": "Q152",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "guessOther",
+    "text": "Qual era il mio gioco preferito durante l'infanzia?",
+    "isFinal": false
+  },
+  {
+    "id": "Q153",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "together",
+    "text": "A turno, raccontate un piatto di famiglia che vorreste cucinare insieme.",
+    "isFinal": false
+  },
+  {
+    "id": "Q154",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "self",
+    "text": "Qual è un posto della tua infanzia in cui ti piacerebbe portarmi?",
+    "isFinal": false
+  },
+  {
+    "id": "Q155",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "self",
+    "text": "Che lavoro sognavi di fare quando avevi dieci anni?",
+    "isFinal": false
+  },
+  {
+    "id": "Q156",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "guessOther",
+    "text": "Quale canzone mi riporta alla mia adolescenza?",
+    "isFinal": false
+  },
+  {
+    "id": "Q157",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "self",
+    "text": "Da chi della tua famiglia hai preso qualcosa di bello? Cosa?",
+    "isFinal": false
+  },
+  {
+    "id": "Q158",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "together",
+    "text": "A turno, dite un viaggio che sognate di fare almeno una volta nella vita.",
+    "isFinal": false
+  },
+  {
+    "id": "Q159",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "self",
+    "text": "Quale piccola tradizione di casa tua vorresti portare anche nella nostra?",
+    "isFinal": false
+  },
+  {
+    "id": "Q160",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "guessOther",
+    "text": "Se potessi rivivere un giorno qualsiasi del mio passato, quale sceglierei?",
+    "isFinal": false
+  },
+  {
     "id": "Q101",
     "category": "insiemeDaTempo",
     "level": 3,
@@ -1338,6 +1428,96 @@
     "intensity": 3,
     "mode": "together",
     "text": "Guardatevi negli occhi. A turno, completate la frase: «Mi riconosco in te quando…»",
+    "isFinal": false
+  },
+  {
+    "id": "Q161",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "self",
+    "text": "Qual è il tuo angolo preferito di casa, e perché?",
+    "isFinal": false
+  },
+  {
+    "id": "Q162",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "guessOther",
+    "text": "Cosa mi rimette di buon umore quando la giornata va storta?",
+    "isFinal": false
+  },
+  {
+    "id": "Q163",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "together",
+    "text": "A turno, descrivete la domenica perfetta da passare insieme.",
+    "isFinal": false
+  },
+  {
+    "id": "Q164",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "self",
+    "text": "Quale mia abitudine ti fa sorridere, anche se non lo dici?",
+    "isFinal": false
+  },
+  {
+    "id": "Q165",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "self",
+    "text": "Cosa ti piacerebbe fare insieme più spesso, anche solo dieci minuti al giorno?",
+    "isFinal": false
+  },
+  {
+    "id": "Q166",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "guessOther",
+    "text": "Qual è il mio modo preferito di ricevere coccole?",
+    "isFinal": false
+  },
+  {
+    "id": "Q167",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "together",
+    "text": "A turno, dite una piccola cosa che l'altra persona ha fatto questa settimana e che vi ha fatto piacere.",
+    "isFinal": false
+  },
+  {
+    "id": "Q168",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "self",
+    "text": "Se la nostra casa avesse un profumo, quale sarebbe?",
+    "isFinal": false
+  },
+  {
+    "id": "Q169",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "self",
+    "text": "Qual è un ricordo di noi due che ti scalda quando ci pensi?",
+    "isFinal": false
+  },
+  {
+    "id": "Q170",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "guessOther",
+    "text": "Quale piccolo gesto mi fa sentire a mio agio con te?",
     "isFinal": false
   },
   {
