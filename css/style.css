@@ -1714,3 +1714,59 @@ h2 {
   color: var(--colorTextSoft);
   opacity: 0.55;
 }
+
+/* =========================================================
+   COLORE DI CHI LEGGE, PIÙ EVIDENTE
+   Bordo più spesso, velo più forte, alone più ampio:
+   si vede bene anche se i due colori scelti si somigliano.
+   ========================================================= */
+.card {
+  border-width: 4px;
+  background:
+    linear-gradient(170deg,
+      color-mix(in srgb, var(--colorCurrentPlayer) 55%, transparent) 0%,
+      color-mix(in srgb, var(--colorCurrentPlayer) 22%, transparent) 50%,
+      color-mix(in srgb, var(--colorCurrentPlayer) 8%, transparent) 100%),
+    linear-gradient(160deg, var(--cardTop), var(--cardBottom));
+  box-shadow:
+    0 0 26px 0 color-mix(in srgb, var(--colorCurrentPlayer) 70%, transparent),
+    0 0 80px -10px var(--colorCurrentPlayer),
+    inset 0 0 40px -10px var(--colorCurrentPlayer);
+}
+
+.card--together {
+  background:
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--colorCurrentPlayer) 50%, transparent) 0%,
+      transparent 48%,
+      transparent 52%,
+      color-mix(in srgb, var(--colorOtherPlayer) 50%, transparent) 100%) padding-box,
+    linear-gradient(160deg, var(--cardTop), var(--cardBottom)) padding-box,
+    linear-gradient(135deg, var(--colorCurrentPlayer), var(--colorOtherPlayer)) border-box;
+  box-shadow:
+    -18px 0 50px -14px var(--colorCurrentPlayer),
+    18px 0 50px -14px var(--colorOtherPlayer);
+}
+
+/* La scritta "Legge Salvia" sopra la carta */
+.turnTag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 -8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--colorCurrentPlayer);
+  background: color-mix(in srgb, var(--colorCurrentPlayer) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--colorCurrentPlayer) 45%, transparent);
+}
+
+.turnTagDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--colorCurrentPlayer);
+  box-shadow: 0 0 8px var(--colorCurrentPlayer);
+}

@@ -91,6 +91,10 @@
     <!-- In alto al centro: a che punto della serata siete (un puntino per carta) -->
     <div id="eveningProgress" class="eveningProgress" aria-hidden="true"></div>
 
+    <!-- Di chi è il turno: il pallino e il nome del colore di chi legge
+         (utile soprattutto se i due colori scelti si somigliano) -->
+    <p id="turnTag" class="turnTag"><span class="turnTagDot"></span><span id="turnTagText"></span></p>
+
     <!-- La carta: i testi vengono riempiti dalla funzione renderCard() in js/ui.js -->
     <article id="card" class="card">
       <!-- La luna dietro la carta: la sua fase dice quanto è profonda la domanda.

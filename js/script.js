@@ -121,6 +121,10 @@ function applyTurnColors(playerKey = currentPlayer) {
 
   document.documentElement.style.setProperty("--colorCurrentPlayer", currentHex);
   document.documentElement.style.setProperty("--colorOtherPlayer", otherHex);
+
+  // La scritta sopra la carta: "Legge Salvia"
+  document.getElementById("turnTagText").textContent =
+    "Legge " + findColorById(players[playerKey]).name;
 }
 
 /**

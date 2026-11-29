@@ -17,7 +17,7 @@
 
 // Il nome della "scatola" dove teniamo le copie.
 // Se un giorno serve buttare via tutte le copie vecchie, basta cambiare v1 in v2.
-const CACHE_NAME = "luna-v27"; // v27: diritti riservati, documenti tolti dal sito
+const CACHE_NAME = "luna-v28"; // v28: colore di chi legge più evidente + scritta "Legge …"
 
 // I file indispensabili: li salviamo subito, alla prima apertura,
 // così l'app funziona offline anche se non avete ancora visitato ogni schermata.
