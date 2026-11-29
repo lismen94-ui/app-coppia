@@ -1315,3 +1315,44 @@ h2 {
   color: var(--colorTextSoft);
   opacity: 0.6;
 }
+
+/* =========================================================
+   LA CARTA SI COLORA DI CHI LEGGE
+   Oltre al bordo, una velatura del colore scelto scende dall'alto della carta.
+   color-mix mescola il colore del giocatore con il trasparente: 30% = velo leggero.
+   ========================================================= */
+.card {
+  border-width: 2.5px;
+  background:
+    linear-gradient(170deg,
+      color-mix(in srgb, var(--colorCurrentPlayer) 42%, transparent) 0%,
+      color-mix(in srgb, var(--colorCurrentPlayer) 16%, transparent) 50%,
+      transparent 75%),
+    linear-gradient(160deg, var(--cardTop), var(--cardBottom));
+  box-shadow:
+    0 0 22px -4px var(--colorCurrentPlayer),
+    0 0 60px -14px var(--colorCurrentPlayer),
+    inset 0 0 30px -12px var(--colorCurrentPlayer);
+}
+
+/* Carta "a turno": metà velo di un colore, metà dell'altro */
+.card--together {
+  background:
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--colorCurrentPlayer) 38%, transparent) 0%,
+      transparent 48%,
+      transparent 52%,
+      color-mix(in srgb, var(--colorOtherPlayer) 38%, transparent) 100%) padding-box,
+    linear-gradient(160deg, var(--cardTop), var(--cardBottom)) padding-box,
+    linear-gradient(135deg, var(--colorCurrentPlayer), var(--colorOtherPlayer)) border-box;
+  box-shadow:
+    -16px 0 40px -16px var(--colorCurrentPlayer),
+    16px 0 40px -16px var(--colorOtherPlayer);
+}
+
+/* Le carte bonus restano più sobrie (bordo tratteggiato, niente velo forte) */
+.card--bonus {
+  background:
+    linear-gradient(170deg, color-mix(in srgb, var(--colorCurrentPlayer) 14%, transparent) 0%, transparent 60%),
+    linear-gradient(160deg, var(--cardTop), var(--cardBottom));
+}

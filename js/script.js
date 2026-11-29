@@ -72,14 +72,14 @@ function setupNavigationButtons() {
 // (rosso → giallo → verde → blu → viola), così si distinguono bene tra loro,
 // pur restando morbidi sullo sfondo scuro.
 const PASTEL_COLORS = [
-  { id: "coral", name: "Corallo", hex: "#ef8f84" },
-  { id: "honey", name: "Miele", hex: "#f0c35a" },
-  { id: "pistachio", name: "Pistacchio", hex: "#c3d97a" },
-  { id: "sage", name: "Salvia", hex: "#8cc7a1" },
-  { id: "teal", name: "Acquamarina", hex: "#6fc3c9" },
-  { id: "sky", name: "Cielo", hex: "#7fa8e8" },
-  { id: "lavender", name: "Lavanda", hex: "#a891e0" },
-  { id: "orchid", name: "Orchidea", hex: "#e58fc4" },
+  { id: "coral", name: "Corallo", hex: "#f4a9a2" },
+  { id: "honey", name: "Miele", hex: "#f3d48c" },
+  { id: "pistachio", name: "Pistacchio", hex: "#d0e4a2" },
+  { id: "sage", name: "Salvia", hex: "#a9dbbc" },
+  { id: "teal", name: "Acquamarina", hex: "#a0dade" },
+  { id: "sky", name: "Cielo", hex: "#aac5f2" },
+  { id: "lavender", name: "Lavanda", hex: "#c5b5f0" },
+  { id: "orchid", name: "Orchidea", hex: "#f0b3d8" },
 ];
 
 // Qui ricordiamo cosa hanno scelto i due giocatori.
