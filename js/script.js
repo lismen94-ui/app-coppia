@@ -853,18 +853,10 @@ let afterTutorialAction = null;
  */
 function openTutorial(returnScreen, mode) {
   tutorialStepList = [];
-  if (mode === "intro") {
-    for (let index = 0; index < INTRO_STEP_COUNT; index = index + 1) {
-      tutorialStepList.push(index);
-    }
-  } else if (mode === "buttons") {
-    tutorialStepList.push(BUTTONS_STEP_INDEX);
-  } else {
-    for (let index = 0; index < TUTORIAL_STEPS.length; index = index + 1) {
-      tutorialStepList.push(index);
-    }
+  for (let index = 0; index < TUTORIAL_STEPS.length; index = index + 1) {
+    tutorialStepList.push(index);
   }
-  tutorialCanSkip = mode !== "intro" && mode !== "buttons";
+  tutorialCanSkip = mode !== "intro";
   tutorialStepIndex = 0;
   tutorialTotalSteps = tutorialStepList.length;
   tutorialReturnScreen = returnScreen;
@@ -886,10 +878,6 @@ function showTutorialStep() {
     lastButtonLabel = "Ho capito, iniziamo";
   }
   const stepNumber = tutorialStepList[tutorialStepIndex];
-  // Chi ha visto la scheda dei pulsanti non la rivedrà più da sola
-  if (stepNumber === BUTTONS_STEP_INDEX) {
-    markHintAsSeen("buttonsGuide"); // sta in storage.js
-  }
   renderTutorialStep(stepNumber, tutorialStepIndex, tutorialTotalSteps, lastButtonLabel, tutorialCanSkip); // sta in ui.js
 }
 
@@ -924,6 +912,8 @@ function previousTutorialStep() {
  */
 function closeTutorial() {
   tutorialSeen = true;
+  // La guida nuova (5 schede illustrate) è stata vista
+  markHintAsSeen("guideV2"); // sta in storage.js
   saveGame();
 
   // C'è qualcosa da fare dopo la guida (per esempio iniziare la serata)?
@@ -951,25 +941,23 @@ function leaveTutorialWithoutFinishing() {
 function onNewEveningClick() {
   setSetupMode("evening");
 
-  // Avete già giocato, ma la scheda dei tre pulsanti non l'avete mai vista:
-  // ve la mostriamo una volta, poi parte la serata
-  const needsButtonsGuide = tutorialSeen && !seenHints.includes("buttonsGuide");
+  // Avete già giocato, ma la guida nuova non l'avete mai vista:
+  // ve la mostriamo una volta (tutta, obbligatoria), poi si prosegue
+  const needsNewGuide = tutorialSeen && !seenHints.includes("guideV2");
 
   // Colori già scelti: si parte subito (si cambiano dalle Impostazioni)
   if (tutorialSeen && arePlayersChosen()) {
-    if (needsButtonsGuide) {
+    if (needsNewGuide) {
       afterTutorialAction = startEvening;
-      openTutorial("screenHome", "buttons");
+      openTutorial("screenHome", "intro");
       return;
     }
     startEvening();
     return;
   }
 
-  if (!tutorialSeen) {
-    openTutorial("screenSetup", "intro"); // la prima volta: le 3 schede essenziali, obbligatorie
-  } else if (needsButtonsGuide) {
-    openTutorial("screenSetup", "buttons");
+  if (!tutorialSeen || needsNewGuide) {
+    openTutorial("screenSetup", "intro"); // la guida completa, obbligatoria
   } else {
     showScreen("screenSetup");
   }

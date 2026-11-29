@@ -57,9 +57,17 @@ function drawCardMoon(intensity) {
   }
   moonBox.classList.add("cardMoon--phase" + intensity);
 
-  // Il colore della luna: avorio caldo, a tinta unita.
-  // (Niente sfumature o "maschere" collegate con url(#nome): su alcuni telefoni
-  //  non vengono disegnate e resterebbe solo il contorno.)
+  moonBox.innerHTML = createMoonSvg(intensity);
+}
+
+/**
+ * Crea il disegno della luna come testo SVG (serve sia alla carta sia alla guida).
+ * Colore avorio a tinta unita: niente sfumature o "maschere" collegate con url(#nome),
+ * perché su alcuni telefoni non vengono disegnate e resterebbe solo il contorno.
+ * @param {number} intensity - 1 falce, 2 mezza luna, 3 luna piena
+ * @returns {string}
+ */
+function createMoonSvg(intensity) {
   const moonColor = "#f6ead4";
 
   let shape = "";
@@ -76,7 +84,7 @@ function drawCardMoon(intensity) {
   // Il contorno appena visibile del disco intero: si intuisce la luna anche quando è falce
   const outline = '<circle cx="150" cy="150" r="120" fill="none" stroke="rgba(255,245,225,0.18)" stroke-width="2"/>';
 
-  moonBox.innerHTML = '<svg viewBox="0 0 300 300">' + outline + shape + "</svg>";
+  return '<svg viewBox="0 0 300 300">' + outline + shape + "</svg>";
 }
 
 /**
@@ -378,95 +386,51 @@ function updateJourneyStatus() {
 
 // =========================================================
 // GUIDA "COME SI GIOCA"
-// Ogni scheda è un oggetto: titolo, testo e (facoltativo) un disegno di esempio.
-// Per cambiare la guida basta modificare questo array.
+// 5 schede, ognuna con un disegno e poche frasi brevi.
+// Il disegno lo crea la funzione indicata in "visual" (vedi più sotto).
+// Il testo è HTML scritto da noi: <b> serve per le parole importanti.
 // =========================================================
 const TUTORIAL_STEPS = [
   {
-    title: "Un benvenuto a voi due",
-    text:
-      "Luna è un gioco di domande per ritrovarsi in coppia.\n\n" +
-      "Non ci sono punti, né vincitori, né tempi. Si gioca in due, " +
-      "con un solo telefono che passa di mano in mano.\n\n" +
-      "L'unica regola vera: ascoltarsi.",
+    title: "Come si gioca",
+    visual: "players",
+    html:
+      "Un solo telefono per due.<br><br>" +
+      "Chi lo tiene in mano <b>legge la domanda ad alta voce</b>. " +
+      "L'altra persona <b>risponde</b>.<br><br>" +
+      "Poi il telefono passa di mano.",
   },
   {
-    title: "Chi legge chiede, chi ascolta risponde",
-    visual: "colors",
-    text:
-      "All'inizio ogni persona sceglie un colore.\n\n" +
-      "La carta si illumina del colore di chi tiene il telefono: " +
-      "è il suo turno di leggere la domanda ad alta voce. Risponde l'altra persona.\n\n" +
-      "Poi «Fatto, passa»: il telefono passa all'altra persona, che adesso legge a sua volta.\n\n" +
-      "Quando la carta è metà di un colore e metà dell'altro, rispondete a turno.",
+    title: "Com'è fatta una carta",
+    visual: "card",
+    html: "",
   },
   {
-    title: "I tre pulsanti sotto la carta",
-    visual: "buttons",
-    text:
-      "Fatto, passa\nAvete finito di parlare? Toccatelo: il telefono passa all'altra persona, " +
-      "che legge la carta successiva.\n\n" +
-      "Metti in sospeso\nUna domanda vi mette a disagio, o non è la sera giusta? " +
-      "Mettetela da parte, senza rispondere. Non è persa: la ritrovate nella pagina «In sospeso» " +
-      "e la riaprite quando ve la sentite.\n\n" +
-      "⋯ Altro\nIl menu con tre cose: una pausa per respirare, " +
-      "scendere al livello successivo quando ve la sentite, chiudere la serata.\n\n" +
-      "Col dito\nFate scorrere la carta verso sinistra: è come «Fatto, passa». " +
-      "Verso destra: rivedete la carta di prima.",
+    title: "La luna dietro la carta",
+    visual: "moons",
+    html:
+      "Le carte <b>intense</b> arrivano girate.<br>" +
+      "Decidete voi se scoprirle o metterle da parte.<br><br>" +
+      "<b>Nessuna domanda è obbligatoria.</b>",
   },
   {
-    title: "Chi risponde",
-    text:
-      "Sotto ogni domanda è scritto chi risponde:\n\n" +
-      "🗣️ Leggila all'altra persona\nLeggi la domanda: risponde chi ascolta.\n\n" +
-      "🤝 Rispondete a turno\nLeggi la domanda: poi rispondete, una persona alla volta.\n\n" +
-      "🔮 Fai indovinare la tua risposta\nLeggi la domanda: l'altra persona prova a indovinare cosa risponderesti tu. " +
-      "Poi le dici se ci ha preso.",
-  },
-  {
-    title: "Quanto è profonda",
-    text:
-      "La luna dietro la carta dice quanto va a fondo la domanda:\n\n" +
-      "Falce di luna  leggera\n" +
-      "Mezza luna  più personale\n" +
-      "Luna piena  intensa\n\n" +
-      "Le carte intense arrivano coperte: decidete voi se scoprirle o metterle in sospeso.",
+    title: "Andare avanti",
+    visual: "controls",
+    html: "",
   },
   {
     title: "Una serata",
-    text:
-      "Ogni volta che aprite Luna inizia una serata:\n\n" +
-      "1. Riscaldamento\n3 carte leggere, per arrivare e raccontarvi la giornata.\n\n" +
-      "2. Come vi sentite stasera?\nScegliete insieme quanto andare a fondo.\n\n" +
-      "3. Le domande\nSalgono piano, arrivano al cuore, poi scendono.\n\n" +
-      "4. Chiusura\nDopo circa 12 carte, un piccolo rituale per salutarvi.\n\n" +
-      "Ogni tanto arriva una carta con il bordo tratteggiato: è una pausa " +
-      "(un gesto, un respiro). Potete farla o saltarla.",
-  },
-  {
-    title: "Il viaggio",
-    text:
-      "Serata dopo serata, si scende più in profondità, in tre livelli:\n\n" +
-      "🪞 Specchio\nCome ti vedo, come mi vedi.\n\n" +
-      "🌱 Radici\nSogni, paure, cose non dette.\n\n" +
-      "🏡 Rifugio\nSentirsi al sicuro, prendersi cura a vicenda.\n\n" +
-      "Si passa al livello successivo solo quando lo scegliete insieme.",
-  },
-  {
-    title: "Gli altri comandi",
-    text:
-      "♡\nIl cuore del tuo colore: la carta finisce tra le Preferite.\n\n" +
-      "‹ in alto a sinistra\nPer rivedere le carte già giocate stasera.\n\n" +
-      "I puntini in alto\nQuante carte mancano alla fine della serata.\n\n" +
-      "? in alto a destra\nPer rileggere questa guida durante il gioco.\n\n" +
-      "Un dubbio su una carta? Toccate le scritte (il livello, l'intensità, l'etichetta): " +
-      "compare una piccola spiegazione.",
+    visual: "evening",
+    html: "Circa <b>30–45 minuti</b>.<br>Potete fermarvi quando volete.",
   },
 ];
 
+// La prima volta si vedono tutte e 5, senza poterle saltare
+const INTRO_STEP_COUNT = TUTORIAL_STEPS.length;
+
 /**
  * Prende i colori da mostrare negli esempi della guida:
- * quelli scelti dai giocatori, oppure azzurro e lilla se non li hanno ancora scelti.
+ * quelli scelti dai giocatori, oppure salvia e orchidea se non li hanno ancora scelti.
  * @returns {object} { first: {name, hex}, second: {name, hex} }
  */
 function getTutorialColors() {
@@ -474,50 +438,141 @@ function getTutorialColors() {
     return { first: findColorById(players.first), second: findColorById(players.second) };
   }
   return {
-    first: { name: "Azzurro", hex: "#6fd0ff" },
-    second: { name: "Lilla", hex: "#a08cff" },
+    first: findColorById("sage"),
+    second: findColorById("orchid"),
   };
 }
 
 /**
- * Crea una mini carta di esempio.
- * Il colore arriva tramite una variabile CSS (--miniColor) impostata qui.
+ * Un numerino rosa nel cerchio (per collegare il disegno alla legenda).
+ * @param {string} label - "1", "2"…
+ * @param {string} extraClass - una classe in più per posizionarlo
+ * @returns {string}
  */
-function createMiniCard(label, hex, otherHex) {
-  const miniCard = document.createElement("div");
-  miniCard.className = "miniCard";
-  miniCard.textContent = label;
-  miniCard.style.setProperty("--miniColor", hex);
-
-  if (otherHex) {
-    miniCard.classList.add("miniCard--together");
-    miniCard.style.setProperty("--miniColorOther", otherHex);
-  }
-  return miniCard;
+function guideBadge(label, extraClass) {
+  return '<span class="guideBadge ' + (extraClass || "") + '">' + label + "</span>";
 }
 
 /**
- * Crea la copia finta dei pulsanti sotto la carta (solo da guardare, non si toccano).
- * @returns {HTMLElement}
+ * Una riga della legenda: numerino + spiegazione.
+ * @returns {string}
  */
-function createFakeButtons() {
-  const box = document.createElement("div");
-  box.className = "fakeControls";
-  box.innerHTML =
-    '<div class="fakeControlsRow">' +
-    '<span class="button button--ghost">Metti in sospeso</span>' +
-    '<span class="button button--primary">Fatto, passa</span>' +
-    "</div>" +
-    '<span class="button button--ghost button--small">⋯ Altro</span>';
-  return box;
+function guideLegendRow(label, text) {
+  return '<div class="guideLegendRow">' + guideBadge(label) + "<div>" + text + "</div></div>";
 }
 
-// Le schede che si vedono la prima volta, senza poterle saltare:
-// il benvenuto, chi legge e chi risponde, i tre pulsanti sotto la carta.
-const INTRO_STEP_COUNT = 3;
+/**
+ * Una carta in miniatura, uguale a quelle del gioco.
+ * @returns {string}
+ */
+function guideMiniCard(hex, intensity, levelLabel, intensityLabel, modeLabel, question, badges) {
+  return (
+    '<div class="guideCardWrap">' +
+    '<div class="guideCard" style="--guideColor:' + hex + '">' +
+    '<div class="guideCardHead"><span>' + levelLabel + "</span><b>" + intensityLabel + "</b></div>" +
+    '<span class="guideCardMode">' + modeLabel + "</span>" +
+    '<div class="guideCardMoon guideCardMoon--phase' + intensity + '">' + createMoonSvg(intensity) + "</div>" +
+    '<p class="guideCardText">' + question + "</p>" +
+    '<div class="guideCardHearts">♡ ♡</div>' +
+    "</div>" + (badges || "") + "</div>"
+  );
+}
 
-// Il numero della scheda "I tre pulsanti" (si conta da 0)
-const BUTTONS_STEP_INDEX = 2;
+/**
+ * Crea il disegno di una scheda della guida.
+ * @param {string} visual - "players", "card", "moons", "controls", "evening"
+ * @returns {string} HTML
+ */
+function createGuideVisual(visual) {
+  const colors = getTutorialColors();
+  const first = colors.first.hex;
+  const second = colors.second.hex;
+
+  if (visual === "players") {
+    return (
+      '<div class="guidePlayers">' +
+      '<div class="guidePerson"><span class="guideCircle" style="--guideColor:' + first + '">📱</span>Legge</div>' +
+      '<span class="guideArrow">➜</span>' +
+      '<div class="guidePerson"><span class="guideCircle" style="--guideColor:' + second + '">💬</span>Risponde</div>' +
+      "</div>"
+    );
+  }
+
+  if (visual === "card") {
+    const dot = '<span class="guideColorDot" style="background:' + first + '"></span>';
+    return (
+      guideMiniCard(first, 2, "SPECCHIO", "MEDIA", "🗣️ Leggila all'altra persona", "Cosa ti fa ridere di me?",
+        guideBadge("1", "guideBadge--level") + guideBadge("2", "guideBadge--depth") +
+        guideBadge("3", "guideBadge--border") + guideBadge("4", "guideBadge--mode") +
+        guideBadge("5", "guideBadge--hearts")) +
+      '<div class="guideLegend">' +
+      guideLegendRow("1", "Il <b>livello</b> del viaggio") +
+      guideLegendRow("2", "Quanto è <b>profonda</b> (anche la luna)") +
+      guideLegendRow("3", "Il <b>colore</b> " + dot + "è di chi tiene il telefono: <b>tocca a questa persona leggere</b>") +
+      guideLegendRow("4", "<b>Cosa fare</b>: leggerla all'altra persona, rispondere a turno o farle indovinare") +
+      guideLegendRow("5", "Il <b>cuore</b>: salvate le carte che vi piacciono") +
+      "</div>"
+    );
+  }
+
+  if (visual === "moons") {
+    const moon = function (intensity, name, note) {
+      return (
+        '<div class="guideMoonCol"><div class="guideMoonBig">' + createMoonSvg(intensity) + "</div>" +
+        "<b>" + name + "</b><small>" + note + "</small></div>"
+      );
+    };
+    return (
+      '<div class="guideMoons">' +
+      moon(1, "Leggera", "per scaldarsi") +
+      moon(2, "Media", "più personale") +
+      moon(3, "Intensa", "arriva coperta") +
+      "</div>"
+    );
+  }
+
+  if (visual === "controls") {
+    return (
+      '<div class="guideControls">' +
+      '<div class="guideSwipeCard">' +
+      guideMiniCard(first, 1, "SPECCHIO", "LEGGERA", "🗣️ Leggila all'altra persona", "Qual è il tuo ricordo più bello di noi?", "") +
+      '<span class="guideFinger">👆</span><span class="guideSwipeArrow">⟵</span>' +
+      guideBadge("1", "guideBadge--swipe") +
+      "</div>" +
+      '<div class="guideFakeButtons">' +
+      '<span class="guideFakeButton">Metti in sospeso' + guideBadge("3", "guideBadge--onButtonLeft") + "</span>" +
+      '<span class="guideFakeButton guideFakeButton--primary">Fatto, passa' + guideBadge("2", "guideBadge--onButtonRight") + "</span>" +
+      "</div>" +
+      '<div class="guideFakeMore">⋯ Altro ' + guideBadge("4", "guideBadge--inline") + "</div>" +
+      "</div>" +
+      '<div class="guideLegend">' +
+      guideLegendRow("1", "<b>Scorri la carta a sinistra</b>…") +
+      guideLegendRow("2", "…oppure tocca <b>Fatto, passa</b>: il telefono passa all'altra persona") +
+      guideLegendRow("3", "<b>Metti in sospeso</b>: una domanda per un'altra sera") +
+      guideLegendRow("4", "<b>Altro</b>: pausa, più a fondo, chiudere la serata") +
+      "</div>"
+    );
+  }
+
+  if (visual === "evening") {
+    const stage = function (icon, title, note) {
+      return (
+        '<div class="guideStage"><span class="guideStageIcon">' + icon + "</span>" +
+        "<div><b>" + title + "</b><small>" + note + "</small></div></div>"
+      );
+    };
+    const line = '<div class="guideStageLine"></div>';
+    return (
+      '<div class="guideTimeline">' +
+      stage("☕", "Riscaldamento", "3 carte leggere") + line +
+      stage("🌗", "Come vi sentite?", "scegliete insieme quanto andare a fondo") + line +
+      stage("💬", "Le domande", "10 carte: salgono piano e poi scendono") + line +
+      stage("🌙", "Buonanotte", "un piccolo saluto per chiudere") +
+      "</div>"
+    );
+  }
+  return "";
+}
 
 /**
  * Disegna una scheda della guida.
@@ -535,21 +590,10 @@ function renderTutorialStep(stepIndex, position, totalSteps, lastButtonLabel, ca
   document.getElementById("tutorialCounter").textContent =
     (position + 1) + " di " + totalSteps;
   document.getElementById("tutorialTitle").textContent = step.title;
-  document.getElementById("tutorialText").textContent = step.text;
 
-  // Il disegno di esempio (solo nella scheda dei colori)
-  const visual = document.getElementById("tutorialVisual");
-  visual.innerHTML = "";
-  if (step.visual === "colors") {
-    const colors = getTutorialColors();
-    visual.appendChild(createMiniCard("Legge " + colors.first.name, colors.first.hex));
-    visual.appendChild(createMiniCard("Legge " + colors.second.name, colors.second.hex));
-    visual.appendChild(createMiniCard("Insieme", colors.first.hex, colors.second.hex));
-  }
-  // Nella scheda dei pulsanti: una copia finta dei pulsanti, uguali a quelli del gioco
-  if (step.visual === "buttons") {
-    visual.appendChild(createFakeButtons());
-  }
+  // Il disegno e il testo (HTML scritto da noi, nessun testo arriva dall'esterno)
+  document.getElementById("tutorialVisual").innerHTML = createGuideVisual(step.visual);
+  document.getElementById("tutorialText").innerHTML = step.html;
 
   // I puntini: uno per scheda, quello attuale acceso
   const dots = document.getElementById("tutorialDots");
@@ -569,6 +613,9 @@ function renderTutorialStep(stepIndex, position, totalSteps, lastButtonLabel, ca
   document.getElementById("tutorialSkip").style.visibility =
     (isLast || !canSkip) ? "hidden" : "visible";
   document.getElementById("tutorialNext").textContent = isLast ? lastButtonLabel : "Avanti";
+
+  // Ogni scheda riparte dall'alto (su telefoni piccoli la pagina può scorrere)
+  window.scrollTo(0, 0);
 }
 
 // =========================================================

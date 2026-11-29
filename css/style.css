@@ -1356,3 +1356,353 @@ h2 {
     linear-gradient(170deg, color-mix(in srgb, var(--colorCurrentPlayer) 14%, transparent) 0%, transparent 60%),
     linear-gradient(160deg, var(--cardTop), var(--cardBottom));
 }
+
+/* =========================================================
+   GUIDA ILLUSTRATA (5 schede)
+   Caratteri grandi, poche frasi, disegni uguali al gioco.
+   ========================================================= */
+#screenTutorial {
+  gap: 18px;
+  justify-content: flex-start;
+  padding-top: 40px;
+}
+
+#screenTutorial h2 {
+  font-size: 1.75rem;
+  margin: 0;
+}
+
+.tutorialBox {
+  gap: 16px;
+}
+
+.tutorialText {
+  text-align: center;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+.tutorialText b,
+.guideLegend b,
+.guideTimeline b {
+  color: #ffd0e0;
+  font-weight: 600;
+}
+
+.tutorialText:empty {
+  display: none;
+}
+
+.tutorialVisual {
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* --- I numerini rosa --- */
+.guideBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--rosePowder);
+  color: #2a1022;
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: 0 0 0 4px rgba(255, 173, 200, 0.25);
+}
+
+.guideCardWrap .guideBadge,
+.guideSwipeCard .guideBadge,
+.guideFakeButton .guideBadge {
+  position: absolute;
+  z-index: 5;
+}
+
+.guideBadge--level { top: -12px; left: -12px; }
+.guideBadge--depth { top: -12px; right: -12px; }
+.guideBadge--border { top: 46%; left: -15px; }
+.guideBadge--mode { top: 42px; left: -14px; }
+.guideBadge--hearts { bottom: 4px; left: 22px; }
+.guideBadge--swipe { top: 40%; left: -6px; }
+.guideBadge--onButtonLeft { top: -13px; left: -6px; }
+.guideBadge--onButtonRight { top: -13px; right: -6px; }
+.guideBadge--inline { width: 24px; height: 24px; font-size: 0.8rem; margin-left: 6px; }
+
+/* --- La legenda sotto il disegno --- */
+.guideLegend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.guideLegendRow {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.guideColorDot {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: -1px;
+}
+
+/* --- Scheda 1: chi legge e chi risponde --- */
+.guidePlayers {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1rem;
+}
+
+.guidePerson {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.guideCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  font-size: 2.4rem;
+  border: 2px solid var(--guideColor);
+  background: color-mix(in srgb, var(--guideColor) 22%, transparent);
+  box-shadow: 0 0 22px -6px var(--guideColor);
+}
+
+.guideArrow {
+  font-size: 2rem;
+  color: var(--rosePowder);
+}
+
+/* --- La carta in miniatura --- */
+.guideCardWrap {
+  position: relative;
+}
+
+.guideCard {
+  position: relative;
+  width: 240px;
+  height: 280px;
+  padding: 16px;
+  border-radius: 22px;
+  border: 2px solid var(--guideColor);
+  overflow: hidden;
+  background:
+    linear-gradient(170deg, color-mix(in srgb, var(--guideColor) 40%, transparent) 0%,
+      color-mix(in srgb, var(--guideColor) 14%, transparent) 50%, transparent 75%),
+    linear-gradient(160deg, var(--cardTop), var(--cardBottom));
+  box-shadow: 0 0 30px -8px var(--guideColor);
+  text-align: center;
+}
+
+.guideCardHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  color: var(--colorTextSoft);
+}
+
+.guideCardHead b {
+  color: var(--moonIvory);
+}
+
+.guideCardMode {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  background: rgba(255, 210, 225, 0.1);
+}
+
+.guideCardMoon {
+  position: absolute;
+  left: 50%;
+  top: 57%;
+  width: 160px;
+  height: 160px;
+  transform: translate(-50%, -50%);
+  filter: blur(1.5px);
+}
+
+.guideCardMoon svg,
+.guideMoonBig svg {
+  width: 100%;
+  height: 100%;
+}
+
+.guideCardMoon--phase1 { opacity: 0.62; }
+.guideCardMoon--phase2 { opacity: 0.5; }
+.guideCardMoon--phase3 { opacity: 0.35; }
+
+.guideCardText {
+  position: relative;
+  z-index: 1;
+  margin: 40px 4px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  text-shadow: 0 1px 2px rgba(30, 10, 25, 1), 0 0 12px rgba(30, 10, 25, 1);
+}
+
+.guideCardHearts {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  font-size: 1.3rem;
+  letter-spacing: 18px;
+  color: var(--rosePowder);
+}
+
+/* --- Scheda 3: le tre lune --- */
+.guideMoons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.guideMoonCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.05rem;
+}
+
+.guideMoonCol small {
+  font-size: 0.85rem;
+  color: var(--colorTextSoft);
+  text-align: center;
+}
+
+.guideMoonBig {
+  width: 90px;
+  height: 90px;
+  opacity: 0.85;
+}
+
+/* --- Scheda 4: andare avanti --- */
+.guideControls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.guideSwipeCard {
+  position: relative;
+  transform: rotate(-6deg) scale(0.82) translateX(-14px);
+  transform-origin: 50% 0;
+  margin-bottom: -50px;
+}
+
+.guideFinger {
+  position: absolute;
+  right: 20px;
+  top: 48%;
+  font-size: 3rem;
+  z-index: 6;
+}
+
+.guideSwipeArrow {
+  position: absolute;
+  left: 18px;
+  top: 52%;
+  font-size: 2.6rem;
+  font-weight: 700;
+  color: var(--rosePowder);
+  z-index: 6;
+}
+
+.guideFakeButtons {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.guideFakeButton {
+  position: relative;
+  flex: 1;
+  padding: 13px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 210, 225, 0.14);
+  font-size: 0.95rem;
+  text-align: center;
+  color: #ead3dc;
+}
+
+.guideFakeButton--primary {
+  background: linear-gradient(90deg, rgba(255, 170, 195, 0.25), rgba(225, 165, 230, 0.22));
+  border-color: rgba(255, 190, 215, 0.5);
+  color: #fff0f5;
+}
+
+.guideFakeMore {
+  display: flex;
+  align-items: center;
+  font-size: 0.95rem;
+  color: #ead3dc;
+}
+
+/* --- Scheda 5: la serata --- */
+.guideTimeline {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+}
+
+.guideStage {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1.1rem;
+}
+
+.guideStage small {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--colorTextSoft);
+}
+
+.guideStageIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  background: rgba(255, 173, 200, 0.14);
+  border: 1px solid rgba(255, 190, 215, 0.4);
+}
+
+.guideStageLine {
+  width: 2px;
+  height: 20px;
+  margin-left: 25px;
+  background: rgba(255, 190, 215, 0.35);
+}

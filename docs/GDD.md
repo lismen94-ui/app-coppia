@@ -104,6 +104,12 @@ Anche "Chiudi la serata" a metà porta al rituale di chiusura.
 - Sotto: «Metti in sospeso» e «Fatto, passa».
 - **⋯ Altro**: un pannello dal basso con ⏸ Facciamo una pausa · ↓ Più a fondo · Chiudi la serata · Annulla. Si chiude toccando fuori o con "indietro".
 
+## 8a-bis. Swipe (far scorrere col dito)
+- **Carta:** verso sinistra = «Fatto, passa» (mentre si rivede: carta successiva); verso destra = rivedere la carta precedente. Serve un movimento deciso (almeno un terzo dello schermo); un movimento corto riporta la carta al suo posto.
+- Non si può far scorrere la carta intensa coperta, né con il menu «⋯ Altro» aperto. «Metti in sospeso» resta solo un pulsante, perché è una scelta.
+- **Guida:** verso sinistra = scheda successiva, verso destra = precedente. I pulsanti restano per chi preferisce toccare.
+- Il codice sta in `js/swipe.js` (funzione `attachSwipe`, pointer events: dito e mouse).
+
 ## 8b. Tornare indietro, pausa, impostazioni
 - **Carte precedenti**: con la freccia «‹» in alto a sinistra si rivedono le carte già giocate stasera (riscaldamento e domande, non le pause). La carta si rivede scoperta, nel colore di chi l'aveva letta, con il bordo tratteggiato; si possono mettere e togliere i cuori. «‹ Precedente» / «Successiva ›» / «Torna alla carta di adesso».
 - **⏸ Pausa**: una schermata con un cerchio che guida il respiro (4 secondi dentro, 6 fuori) e un testo: fermarsi va bene, il corpo ha bisogno di almeno venti minuti per calmarsi; ditevi quando riprendete. «Riprendiamo» torna alla stessa carta; «Chiudiamo per stasera» porta al rituale di chiusura.
