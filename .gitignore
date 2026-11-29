@@ -5,3 +5,8 @@ desktop.ini
 
 # Impostazioni personali dell'editor
 .vscode/
+
+# Documenti di progetto: restano solo su questo computer, non sul sito pubblico
+# (sono la "ricetta" di Luna: regole, carte in chiaro, scelte di design)
+docs/
+AGENTS.md

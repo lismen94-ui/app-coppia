@@ -17,7 +17,7 @@
 
 // Il nome della "scatola" dove teniamo le copie.
 // Se un giorno serve buttare via tutte le copie vecchie, basta cambiare v1 in v2.
-const CACHE_NAME = "luna-v26"; // v26: nuova guida illustrata a 5 schede
+const CACHE_NAME = "luna-v27"; // v27: diritti riservati, documenti tolti dal sito
 
 // I file indispensabili: li salviamo subito, alla prima apertura,
 // così l'app funziona offline anche se non avete ancora visitato ogni schermata.
@@ -75,6 +75,12 @@ self.addEventListener("activate", function (event) {
 self.addEventListener("fetch", function (event) {
   // Ci occupiamo solo delle richieste di lettura (GET) del nostro sito
   if (event.request.method !== "GET") {
+    return;
+  }
+
+  // Le richieste verso altri siti (per esempio il contatore delle visite)
+  // le lasciamo passare così come sono: non le salviamo
+  if (new URL(event.request.url).origin !== self.location.origin) {
     return;
   }
 

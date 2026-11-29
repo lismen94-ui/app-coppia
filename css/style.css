@@ -1706,3 +1706,11 @@ h2 {
   margin-left: 25px;
   background: rgba(255, 190, 215, 0.35);
 }
+
+/* La riga dei diritti, piccola, in fondo alla pagina iniziale */
+.copyright {
+  margin: 8px 0 0;
+  font-size: 0.7rem;
+  color: var(--colorTextSoft);
+  opacity: 0.55;
+}
