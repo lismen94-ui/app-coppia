@@ -1466,40 +1466,43 @@ function canSwipeCardRight() {
   return !document.getElementById("buttonReview").hidden;
 }
 
-attachSwipe(document.getElementById("card"), {
-  onSwipeLeft: function () {
-    if (reviewIndex !== null) {
-      reviewNextCard();
-    } else {
-      goToNextTurn();
-    }
-  },
-  onSwipeRight: function () {
-    if (reviewIndex !== null) {
-      reviewPreviousCard();
-    } else {
-      openReview();
-    }
-  },
-  canSwipeLeft: canSwipeCardLeft,
-  canSwipeRight: canSwipeCardRight,
-  thresholdRatio: 1 / 3, // un movimento deciso: almeno un terzo dello schermo
-  tilt: true,
-});
+// Per sicurezza: se il file swipe.js non si fosse caricato, l'app funziona lo stesso coi pulsanti
+if (typeof attachSwipe === "function") {
+  attachSwipe(document.getElementById("card"), {
+    onSwipeLeft: function () {
+      if (reviewIndex !== null) {
+        reviewNextCard();
+      } else {
+        goToNextTurn();
+      }
+    },
+    onSwipeRight: function () {
+      if (reviewIndex !== null) {
+        reviewPreviousCard();
+      } else {
+        openReview();
+      }
+    },
+    canSwipeLeft: canSwipeCardLeft,
+    canSwipeRight: canSwipeCardRight,
+    thresholdRatio: 1 / 3, // un movimento deciso: almeno un terzo dello schermo
+    tilt: true,
+  });
 
-// --- Swipe sulla guida: sinistra = scheda successiva, destra = precedente ---
-attachSwipe(document.getElementById("tutorialBox"), {
-  onSwipeLeft: nextTutorialStep,
-  onSwipeRight: previousTutorialStep,
-  canSwipeLeft: function () {
-    return true;
-  },
-  canSwipeRight: function () {
-    return tutorialStepIndex > 0;
-  },
-  thresholdRatio: 1 / 4,
-  tilt: false,
-});
+  // --- Swipe sulla guida: sinistra = scheda successiva, destra = precedente ---
+  attachSwipe(document.getElementById("tutorialBox"), {
+    onSwipeLeft: nextTutorialStep,
+    onSwipeRight: previousTutorialStep,
+    canSwipeLeft: function () {
+      return true;
+    },
+    canSwipeRight: function () {
+      return tutorialStepIndex > 0;
+    },
+    thresholdRatio: 1 / 4,
+    tilt: false,
+  });
+}
 document.getElementById("buttonSkipCard").addEventListener("click", skipCardAndDrawAgain);
 document.getElementById("buttonRevealCard").addEventListener("click", revealCard);
 document.getElementById("buttonSkipCovered").addEventListener("click", skipCardAndDrawAgain);
