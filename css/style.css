@@ -1190,9 +1190,15 @@ h2 {
   height: 100%;
 }
 
-.cardMoon--phase1,
+/* La falce è sottile: la sfochiamo meno e la teniamo un po' più visibile,
+   altrimenti sparisce */
+.cardMoon--phase1 {
+  opacity: 0.62;
+  filter: blur(1.5px);
+}
+
 .cardMoon--phase2 {
-  opacity: 0.42;
+  opacity: 0.5;
 }
 
 .cardMoon--phase3 {
@@ -1300,4 +1306,12 @@ h2 {
     0 1px 2px rgba(30, 10, 25, 1),
     0 0 10px rgba(30, 10, 25, 1),
     0 0 22px rgba(30, 10, 25, 0.9);
+}
+
+/* Il numero di versione, piccolo, in fondo alle Impostazioni */
+.appVersion {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--colorTextSoft);
+  opacity: 0.6;
 }

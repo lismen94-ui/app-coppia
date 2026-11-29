@@ -1415,6 +1415,17 @@ function registerServiceWorker() {
     return;
   }
 
+  // Scriviamo nelle Impostazioni quale versione sta usando il telefono
+  caches.keys().then(function (cacheNames) {
+    const lunaCache = cacheNames.find(function (name) {
+      return name.startsWith("luna-");
+    });
+    if (lunaCache) {
+      document.getElementById("appVersion").textContent =
+        "Versione " + lunaCache.replace("luna-v", "");
+    }
+  });
+
   navigator.serviceWorker.register("serviceWorker.js").catch(function (error) {
     console.info("Service worker non attivo (normale in locale):", error.message);
   });

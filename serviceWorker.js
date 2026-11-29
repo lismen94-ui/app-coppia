@@ -17,7 +17,7 @@
 
 // Il nome della "scatola" dove teniamo le copie.
 // Se un giorno serve buttare via tutte le copie vecchie, basta cambiare v1 in v2.
-const CACHE_NAME = "luna-v23"; // v23: luna sfumata e leggera, ma visibile
+const CACHE_NAME = "luna-v24"; // v24: falce più visibile, aggiornamenti senza ritardi
 
 // I file indispensabili: li salviamo subito, alla prima apertura,
 // così l'app funziona offline anche se non avete ancora visitato ogni schermata.
@@ -79,7 +79,9 @@ self.addEventListener("fetch", function (event) {
   }
 
   event.respondWith(
-    fetch(event.request)
+    // cache: "no-cache" = chiediamo sempre al sito se il file è cambiato,
+    // invece di usare una copia del browser che può avere qualche minuto
+    fetch(event.request, { cache: "no-cache" })
       .then(function (networkResponse) {
         // C'è internet: salviamo una copia aggiornata e usiamo la risposta
         const responseCopy = networkResponse.clone();
