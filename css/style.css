@@ -1,4 +1,24 @@
 /* =========================================================
+   I CARATTERI DI LUNA (dentro l'app, funzionano anche senza internet)
+   Caveat = scritto a mano, solo per il titolo "Luna"
+   Sora   = tutto il resto (domande, pulsanti, testi)
+   Licenza libera SIL Open Font License 1.1 (vedi fonts/LICENZE.md)
+   ========================================================= */
+@font-face {
+  font-family: "Caveat";
+  src: url("../fonts/caveat.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora";
+  src: url("../fonts/sora.ttf") format("truetype");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* =========================================================
    VARIABILI
    Le "custom properties" (--nome) sono come variabili del CSS:
    le definiamo una volta qui e le riusiamo ovunque.
@@ -57,7 +77,7 @@ body {
   position: relative;
   isolation: isolate;
   /* Font di sistema: niente da scaricare, quindi funziona anche offline */
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Sora", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
 }
 
@@ -1049,7 +1069,7 @@ body::after {
 
 /* Titoli: un carattere elegante, come un biglietto scritto a mano */
 .appTitle {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Sora", system-ui, sans-serif;
   font-style: italic;
   font-weight: 400;
   letter-spacing: 0.1em;
@@ -1058,7 +1078,7 @@ body::after {
 }
 
 h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Sora", system-ui, sans-serif;
   font-weight: 400;
   text-shadow: 0 0 18px rgba(255, 170, 200, 0.35);
 }
@@ -1128,7 +1148,7 @@ h2 {
 
 /* Le domande: lo stesso carattere elegante del titolo */
 .cardText {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Sora", system-ui, sans-serif;
   font-size: 1.5rem;
   line-height: 1.4;
   /* un'ombra scura sotto le lettere: si leggono bene anche sopra la luna */
@@ -1218,7 +1238,7 @@ h2 {
 }
 
 .cardCoverTitle {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Sora", system-ui, sans-serif;
   font-style: italic;
   font-weight: 400;
   font-size: 1.7rem;
@@ -1558,7 +1578,7 @@ h2 {
   position: relative;
   z-index: 1;
   margin: 40px 4px 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Sora", system-ui, sans-serif;
   font-size: 1.1rem;
   line-height: 1.35;
   text-shadow: 0 1px 2px rgba(30, 10, 25, 1), 0 0 12px rgba(30, 10, 25, 1);
@@ -1769,4 +1789,53 @@ h2 {
   border-radius: 50%;
   background: var(--colorCurrentPlayer);
   box-shadow: 0 0 8px var(--colorCurrentPlayer);
+}
+
+/* =========================================================
+   CARATTERI: ritocchi
+   ========================================================= */
+/* I pulsanti non ereditano il carattere da soli: glielo diciamo noi */
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* Il titolo "Luna", scritto a mano */
+.appTitle {
+  font-family: "Caveat", cursive;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 4rem;
+  letter-spacing: 0.02em;
+}
+
+/* Sora è un carattere largo: le domande un filo più piccole e leggere */
+.cardText {
+  font-size: 1.35rem;
+  font-weight: 300;
+  line-height: 1.45;
+}
+
+.card--bonus .cardText {
+  font-style: normal;
+}
+
+h2,
+.cardCoverTitle {
+  font-style: normal;
+  font-weight: 400;
+}
+
+.guideCardText {
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+/* Sora è largo: i due pulsanti sotto la carta restano su una riga */
+#gameActions .button {
+  font-size: 0.95rem;
+  white-space: nowrap;
+  padding-left: 10px;
+  padding-right: 10px;
 }

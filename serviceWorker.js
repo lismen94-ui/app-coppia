@@ -17,7 +17,7 @@
 
 // Il nome della "scatola" dove teniamo le copie.
 // Se un giorno serve buttare via tutte le copie vecchie, basta cambiare v1 in v2.
-const CACHE_NAME = "luna-v28"; // v28: colore di chi legge più evidente + scritta "Legge …"
+const CACHE_NAME = "luna-v29"; // v29: nuovi caratteri (Caveat per il titolo, Sora per il resto)
 
 // I file indispensabili: li salviamo subito, alla prima apertura,
 // così l'app funziona offline anche se non avete ancora visitato ogni schermata.
@@ -26,6 +26,8 @@ const FILES_TO_CACHE = [
   "./index.html",
   "./manifest.json",
   "./css/style.css",
+  "./fonts/caveat.ttf",
+  "./fonts/sora.ttf",
   "./js/gameEngine.js",
   "./js/storage.js",
   "./js/ui.js",
