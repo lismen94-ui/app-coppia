@@ -1180,7 +1180,7 @@ h2 {
   transform: translate(-50%, -50%);
   z-index: 0;
   pointer-events: none;
-  filter: blur(1px) drop-shadow(0 0 30px rgba(255, 240, 210, 0.45));
+  /* nessun filtro: su alcuni telefoni i filtri rendevano la luna quasi invisibile */
   transition: opacity 0.5s ease;
 }
 
@@ -1191,12 +1191,11 @@ h2 {
 
 .cardMoon--phase1,
 .cardMoon--phase2 {
-  opacity: 0.7;
+  opacity: 0.95;
 }
 
 .cardMoon--phase3 {
-  opacity: 0.45;
-  filter: blur(1px) drop-shadow(0 0 50px rgba(255, 240, 210, 0.6));
+  opacity: 0.6;
 }
 
 /* Carta intensa coperta: la luna piena sale in alto, le scritte stanno sotto */
@@ -1204,7 +1203,7 @@ h2 {
   top: 33%;
   width: 230px;
   height: 230px;
-  opacity: 0.8;
+  opacity: 1;
 }
 
 .card--covered .cardCover {
@@ -1226,7 +1225,7 @@ h2 {
 
 /* Nelle carte riviste ("‹") la luna è più tenue, come il resto */
 .card--review .cardMoon {
-  opacity: 0.4;
+  opacity: 0.6;
 }
 
 /* --- Altri elementi con i colori del vecchio tema --- */
@@ -1279,4 +1278,25 @@ h2 {
 /* Il fumetto non "ferma" il dito: si può far scorrere la carta anche se ci passa sopra */
 .tooltip {
   pointer-events: none;
+}
+
+/* L'alone della luna: un cerchio di luce sfumata, dietro al disegno */
+.cardMoon::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 210, 0.35) 0%, rgba(255, 240, 210, 0) 70%);
+  transform: scale(1.35);
+  z-index: -1;
+}
+
+/* Domande e titoli più leggibili sopra una luna più accesa */
+.cardText,
+.cardCoverTitle,
+.cardCoverText {
+  text-shadow:
+    0 1px 2px rgba(30, 10, 25, 1),
+    0 0 10px rgba(30, 10, 25, 1),
+    0 0 22px rgba(30, 10, 25, 0.9);
 }
