@@ -219,11 +219,15 @@
     e viene disegnato dalla funzione renderTutorialStep().
   -->
   <section id="screenTutorial" class="screen">
-    <p id="tutorialCounter" class="tutorialCounter"></p>
-    <h2 id="tutorialTitle"></h2>
-    <div id="tutorialVisual" class="tutorialVisual"></div>
-    <p id="tutorialText" class="tutorialText"></p>
+    <!-- La scheda della guida: si può far scorrere col dito (vedi js/swipe.js) -->
+    <div id="tutorialBox" class="tutorialBox">
+      <p id="tutorialCounter" class="tutorialCounter"></p>
+      <h2 id="tutorialTitle"></h2>
+      <div id="tutorialVisual" class="tutorialVisual"></div>
+      <p id="tutorialText" class="tutorialText"></p>
+    </div>
     <div id="tutorialDots" class="tutorialDots"></div>
+    <p class="tutorialSwipeHint">Scorri col dito o tocca «Avanti»</p>
     <div class="buttonGroup buttonGroup--row">
       <button id="tutorialBack" class="button button--ghost">Indietro</button>
       <button id="tutorialNext" class="button button--primary">Avanti</button>
@@ -273,6 +277,7 @@
   <script src="js/gameEngine.js" defer></script>
   <script src="js/storage.js" defer></script>
   <script src="js/ui.js" defer></script>
+  <script src="js/swipe.js" defer></script>
   <script src="js/script.js" defer></script>
 </body>
 </html>

@@ -1431,6 +1431,75 @@ prepareDeck();
 document.getElementById("buttonStartEvening").addEventListener("click", onSetupConfirm);
 document.getElementById("buttonSetupBack").addEventListener("click", onSetupBack);
 document.getElementById("buttonNextTurn").addEventListener("click", goToNextTurn);
+
+// --- Swipe sulla carta (la funzione attachSwipe sta in js/swipe.js) ---
+// Verso sinistra = "Fatto, passa" (oppure, mentre si rivede, la carta successiva).
+// Verso destra = rivedere la carta precedente.
+// "Metti in sospeso" resta solo un pulsante: è una scelta, non deve partire per sbaglio.
+
+/**
+ * Dice se in questo momento la carta si può far scorrere verso sinistra.
+ * @returns {boolean}
+ */
+function canSwipeCardLeft() {
+  if (!document.getElementById("moreMenu").hidden) {
+    return false; // il menu "⋯ Altro" è aperto
+  }
+  if (reviewIndex !== null) {
+    return true; // si rivede: si va alla carta successiva (o si torna al gioco)
+  }
+  // La carta intensa coperta non si passa col dito: prima si sceglie "Scopri" o "Mettila in sospeso"
+  return !document.getElementById("gameActions").hidden;
+}
+
+/**
+ * Dice se in questo momento la carta si può far scorrere verso destra.
+ * @returns {boolean}
+ */
+function canSwipeCardRight() {
+  if (!document.getElementById("moreMenu").hidden) {
+    return false;
+  }
+  if (reviewIndex !== null) {
+    return reviewIndex > 0;
+  }
+  return !document.getElementById("buttonReview").hidden;
+}
+
+attachSwipe(document.getElementById("card"), {
+  onSwipeLeft: function () {
+    if (reviewIndex !== null) {
+      reviewNextCard();
+    } else {
+      goToNextTurn();
+    }
+  },
+  onSwipeRight: function () {
+    if (reviewIndex !== null) {
+      reviewPreviousCard();
+    } else {
+      openReview();
+    }
+  },
+  canSwipeLeft: canSwipeCardLeft,
+  canSwipeRight: canSwipeCardRight,
+  thresholdRatio: 1 / 3, // un movimento deciso: almeno un terzo dello schermo
+  tilt: true,
+});
+
+// --- Swipe sulla guida: sinistra = scheda successiva, destra = precedente ---
+attachSwipe(document.getElementById("tutorialBox"), {
+  onSwipeLeft: nextTutorialStep,
+  onSwipeRight: previousTutorialStep,
+  canSwipeLeft: function () {
+    return true;
+  },
+  canSwipeRight: function () {
+    return tutorialStepIndex > 0;
+  },
+  thresholdRatio: 1 / 4,
+  tilt: false,
+});
 document.getElementById("buttonSkipCard").addEventListener("click", skipCardAndDrawAgain);
 document.getElementById("buttonRevealCard").addEventListener("click", revealCard);
 document.getElementById("buttonSkipCovered").addEventListener("click", skipCardAndDrawAgain);

@@ -1247,3 +1247,36 @@ h2 {
 .progressDot--current {
   box-shadow: 0 0 8px var(--colorCurrentPlayer);
 }
+
+/* =========================================================
+   SWIPE (far scorrere col dito)
+   touch-action: pan-y = il browser gestisce solo lo scorrimento in su/giù,
+   quello di lato lo gestiamo noi (js/swipe.js).
+   user-select: none = trascinando non si seleziona il testo per sbaglio.
+   ========================================================= */
+.card,
+.tutorialBox {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tutorialBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.tutorialSwipeHint {
+  margin: -12px 0 0;
+  font-size: 0.8rem;
+  color: var(--colorTextSoft);
+  opacity: 0.7;
+}
+
+/* Il fumetto non "ferma" il dito: si può far scorrere la carta anche se ci passa sopra */
+.tooltip {
+  pointer-events: none;
+}

@@ -17,7 +17,7 @@
 
 // Il nome della "scatola" dove teniamo le copie.
 // Se un giorno serve buttare via tutte le copie vecchie, basta cambiare v1 in v2.
-const CACHE_NAME = "luna-v18"; // v18: 20 carte leggere in Radici e Rifugio
+const CACHE_NAME = "luna-v19"; // v19: swipe col dito su carte e guida
 
 // I file indispensabili: li salviamo subito, alla prima apertura,
 // così l'app funziona offline anche se non avete ancora visitato ogni schermata.
@@ -29,6 +29,7 @@ const FILES_TO_CACHE = [
   "./js/gameEngine.js",
   "./js/storage.js",
   "./js/ui.js",
+  "./js/swipe.js",
   "./js/script.js",
   "./data/questionCards.json",
   "./data/warmupCards.json",

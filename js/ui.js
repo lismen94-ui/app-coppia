@@ -415,7 +415,9 @@ const TUTORIAL_STEPS = [
       "Mettetela da parte, senza rispondere. Non è persa: la ritrovate nella pagina «In sospeso» " +
       "e la riaprite quando ve la sentite.\n\n" +
       "⋯ Altro\nIl menu con tre cose: una pausa per respirare, " +
-      "scendere al livello successivo quando ve la sentite, chiudere la serata.",
+      "scendere al livello successivo quando ve la sentite, chiudere la serata.\n\n" +
+      "Col dito\nFate scorrere la carta verso sinistra: è come «Fatto, passa». " +
+      "Verso destra: rivedete la carta di prima.",
   },
   {
     title: "Chi risponde",
