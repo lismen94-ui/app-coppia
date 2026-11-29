@@ -57,31 +57,26 @@ function drawCardMoon(intensity) {
   }
   moonBox.classList.add("cardMoon--phase" + intensity);
 
-  // Il disco della luna: una sfumatura color avorio
-  const gradient =
-    '<defs><radialGradient id="moonLight" cx="45%" cy="40%" r="65%">' +
-    '<stop offset="0" stop-color="#fffaf0"/>' +
-    '<stop offset="0.7" stop-color="#f3e6cf"/>' +
-    '<stop offset="1" stop-color="#e8d6b8"/>' +
-    "</radialGradient>" +
-    // La "maschera" toglie un pezzo di cerchio: così nasce la falce
-    '<mask id="moonCrescent"><rect width="300" height="300" fill="white"/>' +
-    '<circle cx="80" cy="140" r="118" fill="black"/></mask></defs>';
+  // Il colore della luna: avorio caldo, a tinta unita.
+  // (Niente sfumature o "maschere" collegate con url(#nome): su alcuni telefoni
+  //  non vengono disegnate e resterebbe solo il contorno.)
+  const moonColor = "#f6ead4";
 
   let shape = "";
   if (intensity === 1) {
-    shape = '<circle cx="150" cy="150" r="120" fill="url(#moonLight)" mask="url(#moonCrescent)"/>';
+    // Falce: l'arco esterno del cerchio, poi un arco più largo che torna su
+    shape = '<path d="M150 30 A120 120 0 0 1 150 270 A150 150 0 0 0 150 30 Z" fill="' + moonColor + '"/>';
   } else if (intensity === 2) {
     // Mezzo cerchio: un arco da sopra a sotto, chiuso con una linea dritta
-    shape = '<path d="M150 30 A120 120 0 0 1 150 270 Z" fill="url(#moonLight)"/>';
+    shape = '<path d="M150 30 A120 120 0 0 1 150 270 Z" fill="' + moonColor + '"/>';
   } else {
-    shape = '<circle cx="150" cy="150" r="120" fill="url(#moonLight)"/>';
+    shape = '<circle cx="150" cy="150" r="120" fill="' + moonColor + '"/>';
   }
 
   // Il contorno appena visibile del disco intero: si intuisce la luna anche quando è falce
-  const outline = '<circle cx="150" cy="150" r="120" fill="none" stroke="rgba(255,245,225,0.12)" stroke-width="1.5"/>';
+  const outline = '<circle cx="150" cy="150" r="120" fill="none" stroke="rgba(255,245,225,0.18)" stroke-width="2"/>';
 
-  moonBox.innerHTML = '<svg viewBox="0 0 300 300">' + gradient + outline + shape + "</svg>";
+  moonBox.innerHTML = '<svg viewBox="0 0 300 300">' + outline + shape + "</svg>";
 }
 
 /**
