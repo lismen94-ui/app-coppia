@@ -262,6 +262,7 @@ const EN = {
   "Tutte": "All",
   "Luna": "Luna",
   "✦ Work in progress": "✦ Work in progress",
+  "Legenda": "Legend",
   "Lingua": "Language",
   "🌐 Lingua: Italiano": "🌐 Language: English"
 };

@@ -588,7 +588,7 @@ function createGuideVisual(visual) {
         guideBadge("1", "guideBadge--level") + guideBadge("2", "guideBadge--depth") +
         guideBadge("3", "guideBadge--border") + guideBadge("4", "guideBadge--mode") +
         guideBadge("5", "guideBadge--hearts")) +
-      '<div class="guideLegend">' +
+      '<div class="guideLegend" data-title="' + t("Legenda") + '">' +
       guideLegendRow("1", t("Il <b>livello</b> del viaggio")) +
       guideLegendRow("2", t("Quanto è <b>profonda</b> (anche la luna)")) +
       guideLegendRow("3", t("Il <b>colore</b> ") + dot + t("è di chi tiene il telefono: <b>tocca a questa persona leggere</b>")) +
@@ -628,7 +628,7 @@ function createGuideVisual(visual) {
       "</div>" +
       '<div class="guideFakeMore">' + t("⋯ Altro") + " " + guideBadge("4", "guideBadge--inline") + "</div>" +
       "</div>" +
-      '<div class="guideLegend">' +
+      '<div class="guideLegend" data-title="' + t("Legenda") + '">' +
       guideLegendRow("1", t("<b>Scorri la carta a sinistra</b>…")) +
       guideLegendRow("2", t("…oppure tocca <b>Fatto, passa</b>: il telefono passa all'altra persona")) +
       guideLegendRow("3", t("<b>Metti in sospeso</b>: una domanda per un'altra sera")) +
