@@ -32,7 +32,7 @@ const WARMUP_CARDS_PER_EVENING = 3; // carte di riscaldamento all'inizio
 const QUESTIONS_PER_EVENING = 10;   // domande dopo il riscaldamento, prima di proporre di chiudere
 const RISE_QUESTIONS = 3;           // domande "in salita" dopo il riscaldamento
 const DESCENT_QUESTIONS = 2;        // domande "in discesa" prima della chiusura
-const DEEPER_PROMPT_EVERY = 5;      // ogni quante domande chiedere "volete andare più a fondo?"
+const DEEPER_PROMPT_EVERY = 10;      // ogni quante domande chiedere "volete andare più a fondo?"
 
 // Probabilità che nel "cuore" della serata esca una carta intensa (se ce ne sono).
 // 0.35 = circa 3-4 volte su 10. Con "Leggeri" la probabilità è zero.
