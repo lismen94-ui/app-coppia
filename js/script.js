@@ -90,6 +90,25 @@ const players = {
   second: null,
 };
 
+// I nomi dei giocatori (facoltativi). "" = non scritto: si usa il nome del colore.
+const playerNames = {
+  first: "",
+  second: "",
+};
+
+/**
+ * Il nome da mostrare per un giocatore: quello scritto, oppure il nome del suo colore.
+ * @param {string} playerKey - "first" oppure "second"
+ * @returns {string} es. "Giulia" oppure "Salvia"
+ */
+function getPlayerName(playerKey) {
+  const typedName = playerNames[playerKey].trim(); // trim() toglie gli spazi all'inizio e alla fine
+  if (typedName !== "") {
+    return typedName;
+  }
+  return findColorById(players[playerKey]).name;
+}
+
 // Di chi è il turno adesso: "first" oppure "second"
 let currentPlayer = "first";
 
@@ -121,10 +140,6 @@ function applyTurnColors(playerKey = currentPlayer) {
 
   document.documentElement.style.setProperty("--colorCurrentPlayer", currentHex);
   document.documentElement.style.setProperty("--colorOtherPlayer", otherHex);
-
-  // La scritta sopra la carta: "Legge Salvia"
-  document.getElementById("turnTagText").textContent =
-    "Legge " + findColorById(players[playerKey]).name;
 }
 
 /**
@@ -175,6 +190,10 @@ function renderColorPickers() {
 
   updateChosenColorLabel("first", "chosenColorFirst");
   updateChosenColorLabel("second", "chosenColorSecond");
+
+  // I campi dei nomi mostrano quello che era già stato scritto
+  document.getElementById("nameFirst").value = playerNames.first;
+  document.getElementById("nameSecond").value = playerNames.second;
 
   // Il pulsante "Iniziamo" si attiva solo se entrambi hanno scelto
   const startButton = document.getElementById("buttonStartEvening");
@@ -277,7 +296,7 @@ function displayCard(card) {
     currentCardRevealed = false;
   }
 
-  renderCard(card, currentCardKind);
+  renderCard(card, currentCardKind, currentPlayer);
 
   // Una carta intensa già scoperta resta scoperta, anche se la ridisegniamo
   if (currentCardRevealed) {
@@ -1223,7 +1242,7 @@ function showReviewCard() {
   const entry = evening.history[reviewIndex];
 
   applyTurnColors(entry.player);
-  renderCard(entry.card, entry.kind);
+  renderCard(entry.card, entry.kind, entry.player);
   setCardCovered(false); // le carte già giocate si rileggono scoperte
   document.getElementById("card").classList.add("card--review");
 
@@ -1433,6 +1452,16 @@ prepareDeck();
 
 document.getElementById("buttonStartEvening").addEventListener("click", onSetupConfirm);
 document.getElementById("buttonSetupBack").addEventListener("click", onSetupBack);
+// I nomi: si salvano mentre si scrive ("input" scatta a ogni lettera)
+document.getElementById("nameFirst").addEventListener("input", function (event) {
+  playerNames.first = event.target.value;
+  saveGame();
+});
+document.getElementById("nameSecond").addEventListener("input", function (event) {
+  playerNames.second = event.target.value;
+  saveGame();
+});
+
 document.getElementById("buttonNextTurn").addEventListener("click", goToNextTurn);
 
 // --- Swipe sulla carta (la funzione attachSwipe sta in js/swipe.js) ---

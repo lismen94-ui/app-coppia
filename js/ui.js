@@ -112,7 +112,7 @@ function getCardHeaderLabel(card, kind) {
  * @param {object} card - una carta domanda o di riscaldamento
  * @param {string} kind - "warmup" o "question"
  */
-function renderCard(card, kind) {
+function renderCard(card, kind, readerKey) {
   const cardElement = document.getElementById("card");
 
   document.getElementById("cardLevel").textContent = getCardHeaderLabel(card, kind);
@@ -127,8 +127,8 @@ function renderCard(card, kind) {
   // textContent (e non innerHTML) inserisce il testo così com'è:
   // è più sicuro, perché non interpreta eventuali simboli come codice HTML.
   document.getElementById("cardText").textContent = card.text;
-  const labels = kind === "bonus" ? BONUS_MODE_LABELS : MODE_LABELS;
-  document.getElementById("cardMode").textContent = labels[card.mode];
+  // Chi legge e chi risponde, con i nomi nei vostri colori
+  renderWhoDoesWhat(card, kind, readerKey);
 
   // Se si risponde insieme, la carta prende i colori di entrambi.
   // classList.toggle(classe, condizione) aggiunge la classe se la condizione è vera,
@@ -162,6 +162,57 @@ function updateHearts(card) {
 }
 
 /**
+ * Scrive sulla carta chi legge e chi risponde, per esempio
+ * "Giulia legge · Marco risponde", con i nomi nei rispettivi colori.
+ * Usiamo textContent e non innerHTML: i nomi li scrive l'utente,
+ * e così qualsiasi carattere viene mostrato come semplice testo.
+ * @param {object} card
+ * @param {string} kind - "warmup", "question" o "bonus"
+ * @param {string} readerKey - chi legge: "first" o "second"
+ */
+function renderWhoDoesWhat(card, kind, readerKey) {
+  const line = document.getElementById("cardMode");
+  line.innerHTML = "";
+  const otherKey = readerKey === "first" ? "second" : "first";
+
+  // Un pezzo di frase: il nome colorato
+  function addName(playerKey) {
+    const name = document.createElement("span");
+    name.className = "modeName";
+    name.textContent = getPlayerName(playerKey); // sta in script.js
+    name.style.color = findColorById(players[playerKey]).hex;
+    line.appendChild(name);
+  }
+  // Un pezzo di frase: testo normale
+  function addText(text) {
+    line.appendChild(document.createTextNode(text));
+  }
+
+  if (kind === "bonus") {
+    if (card.mode === "self") {
+      addText("Tocca a ");
+      addName(readerKey);
+    } else {
+      addText("Insieme");
+    }
+    return;
+  }
+
+  addName(readerKey);
+  if (card.mode === "together") {
+    addText(" legge · rispondete a turno");
+  } else if (card.mode === "guessOther") {
+    addText(" legge · ");
+    addName(otherKey);
+    addText(" indovina");
+  } else {
+    addText(" legge · ");
+    addName(otherKey);
+    addText(" risponde");
+  }
+}
+
+/**
  * Disegna un singolo cuore.
  * @param {string} buttonId
  * @param {string} cardId
@@ -173,7 +224,7 @@ function drawHeart(buttonId, cardId, playerKey) {
 
   heartButton.textContent = isFavorite(cardId, playerKey) ? HEART_FULL : HEART_EMPTY;
   heartButton.style.color = playerColor.hex;
-  heartButton.setAttribute("aria-label", "Preferita di " + playerColor.name);
+  heartButton.setAttribute("aria-label", "Preferita di " + getPlayerName(playerKey));
 }
 
 /**
@@ -306,7 +357,7 @@ function renderSkippedList(onOpenCard) {
     if (ownerColor) {
       const owner = document.createElement("p");
       owner.className = "listItemMeta";
-      owner.textContent = "Messa in sospeso da " + ownerColor.name;
+      owner.textContent = "Messa in sospeso da " + getPlayerName(ownerKey);
       owner.style.color = ownerColor.hex;
       item.appendChild(owner);
     }
@@ -329,8 +380,8 @@ function renderSkippedList(onOpenCard) {
  */
 function renderFavoritesList(filter) {
   // Etichette dei filtri: i nomi dei colori dei giocatori
-  document.getElementById("filterFirst").textContent = HEART_FULL + " " + findColorById(players.first).name;
-  document.getElementById("filterSecond").textContent = HEART_FULL + " " + findColorById(players.second).name;
+  document.getElementById("filterFirst").textContent = HEART_FULL + " " + getPlayerName("first");
+  document.getElementById("filterSecond").textContent = HEART_FULL + " " + getPlayerName("second");
 
   // Evidenziamo il filtro attivo
   document.querySelectorAll(".filterButton").forEach(function (button) {
@@ -449,6 +500,32 @@ function getTutorialColors() {
  * @param {string} extraClass - una classe in più per posizionarlo
  * @returns {string}
  */
+/**
+ * Rende "innocuo" un testo scritto dall'utente prima di metterlo in un HTML:
+ * per esempio "<" diventa "&lt;", così non viene interpretato come codice.
+ * @param {string} text
+ * @returns {string}
+ */
+function escapeHtml(text) {
+  const box = document.createElement("div");
+  box.textContent = text;
+  return box.innerHTML;
+}
+
+/**
+ * La riga "Salvia legge · Orchidea risponde" per gli esempi della guida.
+ * @returns {string} HTML
+ */
+function guideWhoLine() {
+  const colors = getTutorialColors();
+  const firstName = players.first !== null ? getPlayerName("first") : colors.first.name;
+  const secondName = players.second !== null ? getPlayerName("second") : colors.second.name;
+  return (
+    '<b style="color:' + colors.first.hex + '">' + escapeHtml(firstName) + "</b> legge · " +
+    '<b style="color:' + colors.second.hex + '">' + escapeHtml(secondName) + "</b> risponde"
+  );
+}
+
 function guideBadge(label, extraClass) {
   return '<span class="guideBadge ' + (extraClass || "") + '">' + label + "</span>";
 }
@@ -501,7 +578,7 @@ function createGuideVisual(visual) {
   if (visual === "card") {
     const dot = '<span class="guideColorDot" style="background:' + first + '"></span>';
     return (
-      guideMiniCard(first, 2, "SPECCHIO", "MEDIA", "🗣️ Leggila all'altra persona", "Cosa ti fa ridere di me?",
+      guideMiniCard(first, 2, "SPECCHIO", "MEDIA", guideWhoLine(), "Cosa ti fa ridere di me?",
         guideBadge("1", "guideBadge--level") + guideBadge("2", "guideBadge--depth") +
         guideBadge("3", "guideBadge--border") + guideBadge("4", "guideBadge--mode") +
         guideBadge("5", "guideBadge--hearts")) +
@@ -509,7 +586,7 @@ function createGuideVisual(visual) {
       guideLegendRow("1", "Il <b>livello</b> del viaggio") +
       guideLegendRow("2", "Quanto è <b>profonda</b> (anche la luna)") +
       guideLegendRow("3", "Il <b>colore</b> " + dot + "è di chi tiene il telefono: <b>tocca a questa persona leggere</b>") +
-      guideLegendRow("4", "<b>Cosa fare</b>: leggerla all'altra persona, rispondere a turno o farle indovinare") +
+      guideLegendRow("4", "<b>Chi legge e chi risponde</b> (a volte rispondete a turno, o si prova a indovinare)") +
       guideLegendRow("5", "Il <b>cuore</b>: salvate le carte che vi piacciono") +
       "</div>"
     );
@@ -535,7 +612,7 @@ function createGuideVisual(visual) {
     return (
       '<div class="guideControls">' +
       '<div class="guideSwipeCard">' +
-      guideMiniCard(first, 1, "SPECCHIO", "LEGGERA", "🗣️ Leggila all'altra persona", "Qual è il tuo ricordo più bello di noi?", "") +
+      guideMiniCard(first, 1, "SPECCHIO", "LEGGERA", guideWhoLine(), "Qual è il tuo ricordo più bello di noi?", "") +
       '<span class="guideFinger">👆</span><span class="guideSwipeArrow">⟵</span>' +
       guideBadge("1", "guideBadge--swipe") +
       "</div>" +

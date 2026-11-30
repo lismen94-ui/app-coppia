@@ -50,6 +50,7 @@ const RECENT_BONUSES_TO_REMEMBER = 20;
 function saveGame() {
   const dataToSave = {
     players: players,
+    playerNames: playerNames,
     currentLevel: currentLevel,
     questionsInCurrentLevel: questionsInCurrentLevel,
     nextDeeperPromptAt: nextDeeperPromptAt,
@@ -99,6 +100,8 @@ function loadGame() {
   // L'operatore ?? vuol dire "se il valore a sinistra manca (null/undefined), usa quello a destra".
   players.first = savedData.players?.first ?? null;
   players.second = savedData.players?.second ?? null;
+  playerNames.first = savedData.playerNames?.first ?? "";
+  playerNames.second = savedData.playerNames?.second ?? "";
 
   currentLevel = savedData.currentLevel ?? 1;
   questionsInCurrentLevel = savedData.questionsInCurrentLevel ?? 0;

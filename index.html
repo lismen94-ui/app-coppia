@@ -55,7 +55,7 @@
 
   <!-- SCHERMATA 2: Scelta dei colori -->
   <section id="screenSetup" class="screen">
-    <h2>Scegliete i vostri colori</h2>
+    <h2>Scegliete colori e nomi</h2>
     <p class="listIntro">
       Durante il gioco la carta si colora di chi tiene il telefono:
       è il suo turno di leggere la domanda all'altra persona.
@@ -66,12 +66,15 @@
       <p class="colorPickerLabel">Tu</p>
       <div id="colorPickerFirst" class="swatchRow"></div>
       <p id="chosenColorFirst" class="chosenColorName">Scegli un colore</p>
+      <!-- Il nome è facoltativo: se resta vuoto, sulla carta compare il nome del colore -->
+      <input id="nameFirst" class="nameInput" type="text" maxlength="20" autocomplete="off" placeholder="Il tuo nome (facoltativo)">
     </div>
 
     <div class="colorPicker">
       <p class="colorPickerLabel">L'altra persona</p>
       <div id="colorPickerSecond" class="swatchRow"></div>
       <p id="chosenColorSecond" class="chosenColorName">Scegli un colore</p>
+      <input id="nameSecond" class="nameInput" type="text" maxlength="20" autocomplete="off" placeholder="Il suo nome (facoltativo)">
     </div>
 
     <div class="buttonGroup">
@@ -90,10 +93,6 @@
 
     <!-- In alto al centro: a che punto della serata siete (un puntino per carta) -->
     <div id="eveningProgress" class="eveningProgress" aria-hidden="true"></div>
-
-    <!-- Di chi è il turno: il pallino e il nome del colore di chi legge
-         (utile soprattutto se i due colori scelti si somigliano) -->
-    <p id="turnTag" class="turnTag"><span class="turnTagDot"></span><span id="turnTagText"></span></p>
 
     <!-- La carta: i testi vengono riempiti dalla funzione renderCard() in js/ui.js -->
     <article id="card" class="card">
