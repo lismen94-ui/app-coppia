@@ -1,0 +1,1532 @@
+[
+  {
+    "id": "Q001",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "self",
+    "text": "What's the first thing you noticed about me, and what do you think of it today?",
+    "isFinal": false
+  },
+  {
+    "id": "Q002",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "self",
+    "text": "What small everyday gesture of mine do you still notice, even if you don't tell me?",
+    "isFinal": false
+  },
+  {
+    "id": "Q003",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "together",
+    "text": "If you had to describe your relationship to someone who doesn't know you in three words, which would you choose?",
+    "isFinal": false
+  },
+  {
+    "id": "Q004",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "self",
+    "text": "Since we met, how have you seen me change in a way you love most?",
+    "isFinal": false
+  },
+  {
+    "id": "Q005",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "guessOther",
+    "text": "What's my favourite way to spend a Sunday with no plans?",
+    "isFinal": false
+  },
+  {
+    "id": "Q006",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What do you think other people see in me that I can't see?",
+    "isFinal": false
+  },
+  {
+    "id": "Q007",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "self",
+    "text": "When you look at me without me noticing, what do you find yourself thinking?",
+    "isFinal": false
+  },
+  {
+    "id": "Q008",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "together",
+    "text": "Which of your habits as a couple wasn't there at the start, and now you wouldn't change it for anything?",
+    "isFinal": false
+  },
+  {
+    "id": "Q009",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "Of the things I've done in the last few years, which one am I proudest of?",
+    "isFinal": false
+  },
+  {
+    "id": "Q010",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "self",
+    "text": "Which expression or phrase of mine would you recognise anywhere?",
+    "isFinal": false
+  },
+  {
+    "id": "Q011",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "Is there a side of me you only understood with time? Which one?",
+    "isFinal": false
+  },
+  {
+    "id": "Q012",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "together",
+    "text": "At what time of day do you feel closest, even without talking?",
+    "isFinal": false
+  },
+  {
+    "id": "Q013",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "guessOther",
+    "text": "If I had a whole day just for me, with no obligations, what would I do?",
+    "isFinal": false
+  },
+  {
+    "id": "Q014",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What tells you, without me saying a word, that something's wrong?",
+    "isFinal": false
+  },
+  {
+    "id": "Q015",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "self",
+    "text": "Which of my qualities would you like to have too?",
+    "isFinal": false
+  },
+  {
+    "id": "Q016",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "Which of your first impressions of me turned out to be wrong over time?",
+    "isFinal": false
+  },
+  {
+    "id": "Q017",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "together",
+    "text": "Which song, film or place instantly takes you back to a particular time in your story?",
+    "isFinal": false
+  },
+  {
+    "id": "Q018",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "After a bad day, what do I usually need: to talk, silence, closeness or distraction?",
+    "isFinal": false
+  },
+  {
+    "id": "Q019",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "self",
+    "text": "In what situation, even an ordinary one, do you find me most attractive?",
+    "isFinal": false
+  },
+  {
+    "id": "Q020",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What do you do for me that you think I don't notice?",
+    "isFinal": false
+  },
+  {
+    "id": "Q021",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "Which childhood dream did I tell you about, and what do you think is left of it?",
+    "isFinal": false
+  },
+  {
+    "id": "Q022",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "together",
+    "text": "Take turns saying one thing you've learnt from the other person without realising it.",
+    "isFinal": false
+  },
+  {
+    "id": "Q023",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "When was the last time you thought: “I love being with this person”?",
+    "isFinal": false
+  },
+  {
+    "id": "Q024",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "These days, what part of my life weighs on me the most?",
+    "isFinal": false
+  },
+  {
+    "id": "Q025",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What's something you usually keep to yourself, because it seems small, that you'd like to tell me?",
+    "isFinal": false
+  },
+  {
+    "id": "Q026",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "Which of my fears do you think you know, even if I've never said it clearly?",
+    "isFinal": false
+  },
+  {
+    "id": "Q027",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "When I feel I'm not good enough, what do I usually do to hide it?",
+    "isFinal": false
+  },
+  {
+    "id": "Q028",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "At what point in our story did you see my most vulnerable side, and how did you feel?",
+    "isFinal": false
+  },
+  {
+    "id": "Q029",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "self",
+    "text": "Which of my flaws have you learnt to love over time?",
+    "isFinal": false
+  },
+  {
+    "id": "Q030",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "together",
+    "text": "Take turns: what role have I taken on in our relationship without really choosing it?",
+    "isFinal": false
+  },
+  {
+    "id": "Q031",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What do you see in me when I'm with my family that you don't see anywhere else?",
+    "isFinal": false
+  },
+  {
+    "id": "Q032",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "Which compliment means the most to me, even if I act like it doesn't?",
+    "isFinal": false
+  },
+  {
+    "id": "Q033",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "Is there something I do to seem strong that I could stop doing with you?",
+    "isFinal": false
+  },
+  {
+    "id": "Q034",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "self",
+    "text": "Which of my passions do you enjoy watching, even if you don't share it?",
+    "isFinal": false
+  },
+  {
+    "id": "Q035",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "together",
+    "text": "What part of yourselves have you lost a little along the way since you've been together, and do you miss it?",
+    "isFinal": false
+  },
+  {
+    "id": "Q036",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "When we argue, what do you think I really think of you?",
+    "isFinal": false
+  },
+  {
+    "id": "Q037",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "Which of my family's expectations do you think I still carry with me?",
+    "isFinal": false
+  },
+  {
+    "id": "Q038",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "In what way am I more like you than I'd care to admit?",
+    "isFinal": false
+  },
+  {
+    "id": "Q039",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "self",
+    "text": "What's a talent of mine that you think I underestimate?",
+    "isFinal": false
+  },
+  {
+    "id": "Q040",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "together",
+    "text": "Take turns finishing the sentence: “With you, I can finally…”",
+    "isFinal": false
+  },
+  {
+    "id": "Q041",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "When you talk about me to other people, what do you say?",
+    "isFinal": false
+  },
+  {
+    "id": "Q042",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "In what situations with other people do I feel uncomfortable, even if I don't show it?",
+    "isFinal": false
+  },
+  {
+    "id": "Q043",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "If for one minute you could let me see myself through your eyes, what would you want me to notice?",
+    "isFinal": false
+  },
+  {
+    "id": "Q044",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "Which of my reactions has surprised you most in all these years?",
+    "isFinal": false
+  },
+  {
+    "id": "Q045",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 1,
+    "mode": "together",
+    "text": "When did you first think: “This person really knows me”?",
+    "isFinal": false
+  },
+  {
+    "id": "Q046",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "Which inner change in these years do I feel is most truly mine?",
+    "isFinal": false
+  },
+  {
+    "id": "Q047",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What would you like me to ask you more often?",
+    "isFinal": false
+  },
+  {
+    "id": "Q048",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What do I often say about myself that you think isn't true?",
+    "isFinal": false
+  },
+  {
+    "id": "Q049",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "together",
+    "text": "What has passed between you, over time, without any need for words?",
+    "isFinal": false
+  },
+  {
+    "id": "Q050",
+    "category": "insiemeDaTempo",
+    "level": 1,
+    "intensity": 2,
+    "mode": "self",
+    "text": "Looking at me now, what do you see that ten years ago you wouldn't have been able to see?",
+    "isFinal": false
+  },
+  {
+    "id": "Q051",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What's a dream you've put aside over the years, and why?",
+    "isFinal": false
+  },
+  {
+    "id": "Q052",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What scares you most today when you think about our future?",
+    "isFinal": false
+  },
+  {
+    "id": "Q053",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "Is there something you haven't told me so as not to hurt me? Do you feel able to say it now?",
+    "isFinal": false
+  },
+  {
+    "id": "Q054",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "What scares me most about getting older?",
+    "isFinal": false
+  },
+  {
+    "id": "Q055",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "together",
+    "text": "What did you imagine about life together at the start, and what turned out differently?",
+    "isFinal": false
+  },
+  {
+    "id": "Q056",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "When recently have you felt lonely, even with me beside you?",
+    "isFinal": false
+  },
+  {
+    "id": "Q057",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What do you miss about who you were before you met me?",
+    "isFinal": false
+  },
+  {
+    "id": "Q058",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "What wound from the past do you still carry, and how does it weigh on our relationship?",
+    "isFinal": false
+  },
+  {
+    "id": "Q059",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "What do I want most for the next five years?",
+    "isFinal": false
+  },
+  {
+    "id": "Q060",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "self",
+    "text": "Which of your wishes have you never asked me to help you achieve?",
+    "isFinal": false
+  },
+  {
+    "id": "Q061",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "self",
+    "text": "Is there a decision we made together that doesn't feel completely yours?",
+    "isFinal": false
+  },
+  {
+    "id": "Q062",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "together",
+    "text": "Take turns telling a moment when you were afraid of losing the other person.",
+    "isFinal": false
+  },
+  {
+    "id": "Q063",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What makes you feel most fragile at this stage of your life?",
+    "isFinal": false
+  },
+  {
+    "id": "Q064",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "What part of yourself do you keep hidden, even from me?",
+    "isFinal": false
+  },
+  {
+    "id": "Q065",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "What would I like you to trust me more about?",
+    "isFinal": false
+  },
+  {
+    "id": "Q066",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "self",
+    "text": "Which of your achievements would you like me to celebrate more?",
+    "isFinal": false
+  },
+  {
+    "id": "Q067",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "self",
+    "text": "If you could change just one thing about our everyday life, what would it be?",
+    "isFinal": false
+  },
+  {
+    "id": "Q068",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "together",
+    "text": "Which promise from the beginning would you like to renew today?",
+    "isFinal": false
+  },
+  {
+    "id": "Q069",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "Is there a way I've let you down that we've never talked about?",
+    "isFinal": false
+  },
+  {
+    "id": "Q070",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "Which person from my past has most shaped the way I love?",
+    "isFinal": false
+  },
+  {
+    "id": "Q071",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What does the most critical voice inside you say when you make a mistake?",
+    "isFinal": false
+  },
+  {
+    "id": "Q072",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "self",
+    "text": "Which emotion do you find hardest to show me: sadness, anger, fear or joy?",
+    "isFinal": false
+  },
+  {
+    "id": "Q073",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "together",
+    "text": "If you could relive one year of your story, which would you choose and why?",
+    "isFinal": false
+  },
+  {
+    "id": "Q074",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "How do you feel being with me has changed you, for better and for worse?",
+    "isFinal": false
+  },
+  {
+    "id": "Q075",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What's an intimate wish, not necessarily physical, that you've never expressed?",
+    "isFinal": false
+  },
+  {
+    "id": "Q076",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "What are you most ashamed of that you've never fully told me?",
+    "isFinal": false
+  },
+  {
+    "id": "Q077",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "Was there ever a moment you thought about leaving me? What made you stay?",
+    "isFinal": false
+  },
+  {
+    "id": "Q078",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "What need do I ask for least, but crave most?",
+    "isFinal": false
+  },
+  {
+    "id": "Q079",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "What are you afraid I'd discover about you if I really looked all the way inside?",
+    "isFinal": false
+  },
+  {
+    "id": "Q080",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "together",
+    "text": "Take turns saying one thing you need to forgive the other person for, and one thing you'd like to be forgiven for.",
+    "isFinal": false
+  },
+  {
+    "id": "Q081",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "When you feel less desirable, what goes through your head?",
+    "isFinal": false
+  },
+  {
+    "id": "Q082",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "Which part of our intimacy would you like to rediscover?",
+    "isFinal": false
+  },
+  {
+    "id": "Q083",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "What do I judge myself most harshly for?",
+    "isFinal": false
+  },
+  {
+    "id": "Q084",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "What do you really feel when I apologise to you?",
+    "isFinal": false
+  },
+  {
+    "id": "Q085",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "What have you given up for us that still weighs on you sometimes?",
+    "isFinal": false
+  },
+  {
+    "id": "Q086",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "together",
+    "text": "Which topic have you been avoiding for too long? Don't tackle it now, just say it out loud.",
+    "isFinal": false
+  },
+  {
+    "id": "Q087",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "Is there something from your childhood that repeats itself between us and scares you?",
+    "isFinal": false
+  },
+  {
+    "id": "Q088",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "What do I need to hear when I doubt myself?",
+    "isFinal": false
+  },
+  {
+    "id": "Q089",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "When, in our story, did you feel you weren't a priority for me?",
+    "isFinal": false
+  },
+  {
+    "id": "Q090",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "What have you never had the courage to ask me?",
+    "isFinal": false
+  },
+  {
+    "id": "Q091",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "What jealousy of yours, even a small one, have you never confessed to me?",
+    "isFinal": false
+  },
+  {
+    "id": "Q092",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "together",
+    "text": "If you met for the first time today, would you still choose each other? Answer honestly and say why.",
+    "isFinal": false
+  },
+  {
+    "id": "Q093",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "What behaviour of yours in the relationship would you like to change, but can't yet?",
+    "isFinal": false
+  },
+  {
+    "id": "Q094",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "guessOther",
+    "text": "What hurts me most, even if I pretend it's nothing?",
+    "isFinal": false
+  },
+  {
+    "id": "Q095",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "What are you afraid of becoming, growing old beside me?",
+    "isFinal": false
+  },
+  {
+    "id": "Q096",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What do you feel most often when you come home to me?",
+    "isFinal": false
+  },
+  {
+    "id": "Q097",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "Is there something I promised you that you feel I haven't kept?",
+    "isFinal": false
+  },
+  {
+    "id": "Q098",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "together",
+    "text": "Take turns saying the sentence you're most afraid of hearing from the other person. Then reassure each other.",
+    "isFinal": false
+  },
+  {
+    "id": "Q099",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "What do I need you for most, even if I'd never admit it?",
+    "isFinal": false
+  },
+  {
+    "id": "Q100",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 3,
+    "mode": "self",
+    "text": "If this were our last honest conversation for a long time, what would you absolutely want to tell me?",
+    "isFinal": false
+  },
+  {
+    "id": "Q151",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "self",
+    "text": "What smell instantly takes you back to your childhood?",
+    "isFinal": false
+  },
+  {
+    "id": "Q152",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "guessOther",
+    "text": "What was my favourite game as a child?",
+    "isFinal": false
+  },
+  {
+    "id": "Q153",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "together",
+    "text": "Take turns describing a family dish you'd like to cook together.",
+    "isFinal": false
+  },
+  {
+    "id": "Q154",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "self",
+    "text": "What place from your childhood would you like to take me to?",
+    "isFinal": false
+  },
+  {
+    "id": "Q155",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "self",
+    "text": "What job did you dream of doing when you were ten?",
+    "isFinal": false
+  },
+  {
+    "id": "Q156",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "guessOther",
+    "text": "Which song takes me back to my teenage years?",
+    "isFinal": false
+  },
+  {
+    "id": "Q157",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "self",
+    "text": "Who in your family did you get something lovely from? What is it?",
+    "isFinal": false
+  },
+  {
+    "id": "Q158",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "together",
+    "text": "Take turns naming a trip you dream of taking at least once in your life.",
+    "isFinal": false
+  },
+  {
+    "id": "Q159",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "self",
+    "text": "What little tradition from your home would you like to bring into ours?",
+    "isFinal": false
+  },
+  {
+    "id": "Q160",
+    "category": "insiemeDaTempo",
+    "level": 2,
+    "intensity": 1,
+    "mode": "guessOther",
+    "text": "If I could relive any day from my past, which would I choose?",
+    "isFinal": false
+  },
+  {
+    "id": "Q101",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What makes you feel safe with me, even on the worst days?",
+    "isFinal": false
+  },
+  {
+    "id": "Q102",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "self",
+    "text": "When I pull away emotionally, what do you feel and what would you like to do?",
+    "isFinal": false
+  },
+  {
+    "id": "Q103",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "When we argue, what do I need you to do first: hug me, give me space or talk about it straight away?",
+    "isFinal": false
+  },
+  {
+    "id": "Q104",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "self",
+    "text": "What do you need to hear from me that I don't say enough?",
+    "isFinal": false
+  },
+  {
+    "id": "Q105",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "together",
+    "text": "How do you make up after a fight? Does it still work for the two of you?",
+    "isFinal": false
+  },
+  {
+    "id": "Q106",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "self",
+    "text": "When did you need me and I wasn't there, even just in my head?",
+    "isFinal": false
+  },
+  {
+    "id": "Q107",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What small gesture of mine makes you feel truly important?",
+    "isFinal": false
+  },
+  {
+    "id": "Q108",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "guessOther",
+    "text": "What's my biggest fear in our relationship?",
+    "isFinal": false
+  },
+  {
+    "id": "Q109",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "self",
+    "text": "What scares you most when you see me suffering?",
+    "isFinal": false
+  },
+  {
+    "id": "Q110",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "together",
+    "text": "Take turns saying one thing the other person does that makes you feel at home.",
+    "isFinal": false
+  },
+  {
+    "id": "Q111",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "self",
+    "text": "Is there a part of me you find hard to accept? How can we live with it?",
+    "isFinal": false
+  },
+  {
+    "id": "Q112",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "self",
+    "text": "When you feel fragile, how would you like me to behave?",
+    "isFinal": false
+  },
+  {
+    "id": "Q113",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "together",
+    "text": "Take turns saying one thing you fully accept about the other person, and one you're still learning to accept.",
+    "isFinal": false
+  },
+  {
+    "id": "Q114",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "What really helps me calm down when I'm anxious?",
+    "isFinal": false
+  },
+  {
+    "id": "Q115",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "self",
+    "text": "What need have you stopped asking me for, because you thought I wouldn't meet it?",
+    "isFinal": false
+  },
+  {
+    "id": "Q116",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "self",
+    "text": "How do you know I love you, even when I don't say it?",
+    "isFinal": false
+  },
+  {
+    "id": "Q117",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "self",
+    "text": "When did I truly make space for you, and what made the difference?",
+    "isFinal": false
+  },
+  {
+    "id": "Q118",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "together",
+    "text": "What have you got through together that you wouldn't have got through on your own?",
+    "isFinal": false
+  },
+  {
+    "id": "Q119",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "self",
+    "text": "If we had to be apart for a long time, what of yours would you want me to take with me?",
+    "isFinal": false
+  },
+  {
+    "id": "Q120",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "guessOther",
+    "text": "What do I need to know to stop being afraid of disappointing you?",
+    "isFinal": false
+  },
+  {
+    "id": "Q121",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "self",
+    "text": "Which of your limits would you like me to respect more?",
+    "isFinal": false
+  },
+  {
+    "id": "Q122",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "together",
+    "text": "Hold hands. Take turns naming a fear about your relationship; whoever is listening only answers: “I'm listening.”",
+    "isFinal": false
+  },
+  {
+    "id": "Q123",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "self",
+    "text": "Where do you find freedom within our relationship?",
+    "isFinal": false
+  },
+  {
+    "id": "Q124",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What do you think I've never thanked you enough for?",
+    "isFinal": false
+  },
+  {
+    "id": "Q125",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "self",
+    "text": "What does it mean to you, today, that I love you?",
+    "isFinal": false
+  },
+  {
+    "id": "Q126",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "together",
+    "text": "Take turns thanking the other person for something you've never mentioned.",
+    "isFinal": false
+  },
+  {
+    "id": "Q127",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "self",
+    "text": "Is there something you've wanted to apologise to me for, for a long time? Do it now, if you feel ready.",
+    "isFinal": false
+  },
+  {
+    "id": "Q128",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "How do I picture the two of us in ten years, on an ordinary day?",
+    "isFinal": false
+  },
+  {
+    "id": "Q129",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What tradition of ours would you like to start from now on?",
+    "isFinal": false
+  },
+  {
+    "id": "Q130",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "self",
+    "text": "What would you like to mend between us, and where could we start?",
+    "isFinal": false
+  },
+  {
+    "id": "Q131",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "together",
+    "text": "Together, choose one small thing to do for the two of you in the next seven days.",
+    "isFinal": false
+  },
+  {
+    "id": "Q132",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What have you understood about love thanks to us?",
+    "isFinal": false
+  },
+  {
+    "id": "Q133",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "self",
+    "text": "If you could go back, which moment of our story would you live differently?",
+    "isFinal": false
+  },
+  {
+    "id": "Q134",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "Which dream would I like us to make come true together?",
+    "isFinal": false
+  },
+  {
+    "id": "Q135",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What do you want to keep discovering about me?",
+    "isFinal": false
+  },
+  {
+    "id": "Q136",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "together",
+    "text": "Take turns naming one thing about your relationship that you promise to protect.",
+    "isFinal": false
+  },
+  {
+    "id": "Q137",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "self",
+    "text": "Which thing I said in a difficult moment do you still carry with you?",
+    "isFinal": false
+  },
+  {
+    "id": "Q138",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "self",
+    "text": "What would help you trust me even more?",
+    "isFinal": false
+  },
+  {
+    "id": "Q139",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "guessOther",
+    "text": "Of the things we've built together, which makes me happiest?",
+    "isFinal": false
+  },
+  {
+    "id": "Q140",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What would you like never to change between us?",
+    "isFinal": false
+  },
+  {
+    "id": "Q141",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "self",
+    "text": "How would you like me to love you in the moments when you don't love yourself?",
+    "isFinal": false
+  },
+  {
+    "id": "Q142",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "together",
+    "text": "Take turns describing the future of your relationship with an image, not an idea.",
+    "isFinal": false
+  },
+  {
+    "id": "Q143",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What part of me do you feel able to embrace more today than yesterday?",
+    "isFinal": false
+  },
+  {
+    "id": "Q144",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "guessOther",
+    "text": "What do I need to let go of to live our story more fully?",
+    "isFinal": false
+  },
+  {
+    "id": "Q145",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What would you tell me on the day we first met, knowing what you know today?",
+    "isFinal": false
+  },
+  {
+    "id": "Q146",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "together",
+    "text": "What word would you like to describe your relationship from today on?",
+    "isFinal": false
+  },
+  {
+    "id": "Q147",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "self",
+    "text": "What does choosing me every day mean to you?",
+    "isFinal": false
+  },
+  {
+    "id": "Q148",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "self",
+    "text": "What are you taking away from tonight's conversation?",
+    "isFinal": false
+  },
+  {
+    "id": "Q149",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 3,
+    "mode": "together",
+    "text": "Look into each other's eyes. Take turns finishing the sentence: “I recognise myself in you when…”",
+    "isFinal": false
+  },
+  {
+    "id": "Q161",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "self",
+    "text": "What's your favourite corner of the house, and why?",
+    "isFinal": false
+  },
+  {
+    "id": "Q162",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "guessOther",
+    "text": "What puts me back in a good mood when the day goes wrong?",
+    "isFinal": false
+  },
+  {
+    "id": "Q163",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "together",
+    "text": "Take turns describing the perfect Sunday to spend together.",
+    "isFinal": false
+  },
+  {
+    "id": "Q164",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "self",
+    "text": "Which of my habits makes you smile, even if you don't say so?",
+    "isFinal": false
+  },
+  {
+    "id": "Q165",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "self",
+    "text": "What would you like us to do together more often, even just ten minutes a day?",
+    "isFinal": false
+  },
+  {
+    "id": "Q166",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "guessOther",
+    "text": "What's my favourite way to be cuddled?",
+    "isFinal": false
+  },
+  {
+    "id": "Q167",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "together",
+    "text": "Take turns naming a small thing the other person did this week that you appreciated.",
+    "isFinal": false
+  },
+  {
+    "id": "Q168",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "self",
+    "text": "If our home had a scent, what would it be?",
+    "isFinal": false
+  },
+  {
+    "id": "Q169",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "self",
+    "text": "What memory of the two of us warms you when you think about it?",
+    "isFinal": false
+  },
+  {
+    "id": "Q170",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 1,
+    "mode": "guessOther",
+    "text": "What small gesture makes me feel at ease with you?",
+    "isFinal": false
+  },
+  {
+    "id": "Q150",
+    "category": "insiemeDaTempo",
+    "level": 3,
+    "intensity": 2,
+    "mode": "together",
+    "text": "You've made it through the whole deck. Take turns, without rushing, sharing what you've discovered that's new about the person beside you on this journey.",
+    "isFinal": true
+  }
+]

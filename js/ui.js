@@ -13,23 +13,23 @@ const HEART_EMPTY = "♡\uFE0E";
 // La chiave (self, together, guessOther) è quella scritta nei file JSON.
 const MODE_LABELS = {
   // Etichette corte (una riga): i dettagli li spiegano i pop-up e la guida
-  self: "🗣️ Leggila all'altra persona",
-  together: "🤝 Rispondete a turno",
-  guessOther: "🔮 Fai indovinare la tua risposta",
+  self: t("🗣️ Leggila all'altra persona"),
+  together: t("🤝 Rispondete a turno"),
+  guessOther: t("🔮 Fai indovinare la tua risposta"),
 };
 
 // Le carte bonus invece sono azioni per chi tiene il telefono
 const BONUS_MODE_LABELS = {
-  self: "🎯 Tocca a te",
+  self: t("🎯 Tocca a te"),
   together: "🤝 Insieme",
   guessOther: "🤝 Insieme",
 };
 
 // Il nome di ogni intensità, scritto piccolo in alto a destra sulla carta
 const INTENSITY_NAMES = {
-  1: "leggera",
-  2: "media",
-  3: "intensa",
+  1: t("leggera"),
+  2: t("media"),
+  3: t("intensa"),
 };
 
 /**
@@ -96,13 +96,13 @@ function createMoonSvg(intensity) {
 function getCardHeaderLabel(card, kind) {
   if (kind === "warmup") {
     // Es. "Riscaldamento · 1 di 3": si capisce quanto manca all'inizio vero
-    return "Riscaldamento · " + (evening.warmupsDone + 1) + " di " + WARMUP_CARDS_PER_EVENING;
+    return t("Riscaldamento · ") + (evening.warmupsDone + 1) + t(" di ") + WARMUP_CARDS_PER_EVENING;
   }
   if (kind === "bonus") {
-    return card.type === "calm" ? "🌙 Un momento di calma" : "☀️ Un respiro";
+    return card.type === "calm" ? t("🌙 Un momento di calma") : t("☀️ Un respiro");
   }
   if (card.isFinal) {
-    return "✨ Carta finale";
+    return t("✨ Carta finale");
   }
   return LEVEL_NAMES[card.level];
 }
@@ -190,25 +190,31 @@ function renderWhoDoesWhat(card, kind, readerKey) {
 
   if (kind === "bonus") {
     if (card.mode === "self") {
-      addText("Tocca a ");
-      addName(readerKey);
+      // L'ordine delle parole cambia con la lingua: "Tocca a Giulia" / "Giulia's turn"
+      if (currentLanguage === "en") {
+        addName(readerKey);
+        addText("'s turn");
+      } else {
+        addText("Tocca a ");
+        addName(readerKey);
+      }
     } else {
-      addText("Insieme");
+      addText(t("Insieme"));
     }
     return;
   }
 
   addName(readerKey);
   if (card.mode === "together") {
-    addText(" legge · rispondete a turno");
+    addText(t(" legge · rispondete a turno"));
   } else if (card.mode === "guessOther") {
-    addText(" legge · ");
+    addText(t(" legge · "));
     addName(otherKey);
-    addText(" indovina");
+    addText(t(" indovina"));
   } else {
-    addText(" legge · ");
+    addText(t(" legge · "));
     addName(otherKey);
-    addText(" risponde");
+    addText(t(" risponde"));
   }
 }
 
@@ -224,7 +230,7 @@ function drawHeart(buttonId, cardId, playerKey) {
 
   heartButton.textContent = isFavorite(cardId, playerKey) ? HEART_FULL : HEART_EMPTY;
   heartButton.style.color = playerColor.hex;
-  heartButton.setAttribute("aria-label", "Preferita di " + getPlayerName(playerKey));
+  heartButton.setAttribute("aria-label", t("Preferita di ") + getPlayerName(playerKey));
 }
 
 /**
@@ -338,7 +344,7 @@ function renderSkippedList(onOpenCard) {
   container.innerHTML = "";
 
   if (skippedCardIds.length === 0) {
-    showEmptyMessage(container, "Nessuna domanda in sospeso.");
+    showEmptyMessage(container, t("Nessuna domanda in sospeso."));
     return;
   }
 
@@ -357,14 +363,14 @@ function renderSkippedList(onOpenCard) {
     if (ownerColor) {
       const owner = document.createElement("p");
       owner.className = "listItemMeta";
-      owner.textContent = "Messa in sospeso da " + getPlayerName(ownerKey);
+      owner.textContent = t("Messa in sospeso da ") + getPlayerName(ownerKey);
       owner.style.color = ownerColor.hex;
       item.appendChild(owner);
     }
 
     const openButton = document.createElement("button");
     openButton.className = "button button--outline listItemAction";
-    openButton.textContent = "Rispondiamo adesso";
+    openButton.textContent = t("Rispondiamo adesso");
     openButton.addEventListener("click", function () {
       onOpenCard(card);
     });
@@ -394,7 +400,7 @@ function renderFavoritesList(filter) {
   const cards = getFavoriteCards(filter);
 
   if (cards.length === 0) {
-    showEmptyMessage(container, "Ancora nessuna carta con il cuore qui.");
+    showEmptyMessage(container, t("Ancora nessuna carta con il cuore qui."));
     return;
   }
 
@@ -431,8 +437,8 @@ function updateJourneyStatus() {
 
   const progress = getJourneyProgress();
   label.textContent =
-    "Siete in " + LEVEL_NAMES[currentLevel] +
-    " · " + progress.played + " domande su " + progress.total;
+    t("Siete in ") + LEVEL_NAMES[currentLevel] +
+    " · " + progress.played + t(" domande su ") + progress.total;
 }
 
 // =========================================================
@@ -443,36 +449,36 @@ function updateJourneyStatus() {
 // =========================================================
 const TUTORIAL_STEPS = [
   {
-    title: "Come si gioca",
+    title: t("Come si gioca"),
     visual: "players",
     html:
-      "Un solo telefono per due.<br><br>" +
-      "Chi lo tiene in mano <b>legge la domanda ad alta voce</b>. " +
-      "L'altra persona <b>risponde</b>.<br><br>" +
-      "Poi il telefono passa di mano.",
+      t("Un solo telefono per due.<br><br>") +
+      t("Chi lo tiene in mano <b>legge la domanda ad alta voce</b>. ") +
+      t("L'altra persona <b>risponde</b>.<br><br>") +
+      t("Poi il telefono passa di mano."),
   },
   {
-    title: "Com'è fatta una carta",
+    title: t("Com'è fatta una carta"),
     visual: "card",
     html: "",
   },
   {
-    title: "La luna dietro la carta",
+    title: t("La luna dietro la carta"),
     visual: "moons",
     html:
-      "Le carte <b>intense</b> arrivano girate.<br>" +
-      "Decidete voi se scoprirle o metterle da parte.<br><br>" +
-      "<b>Nessuna domanda è obbligatoria.</b>",
+      t("Le carte <b>intense</b> arrivano girate.<br>") +
+      t("Decidete voi se scoprirle o metterle da parte.<br><br>") +
+      t("<b>Nessuna domanda è obbligatoria.</b>"),
   },
   {
-    title: "Andare avanti",
+    title: t("Andare avanti"),
     visual: "controls",
     html: "",
   },
   {
-    title: "Una serata",
+    title: t("Una serata"),
     visual: "evening",
-    html: "Circa <b>30–45 minuti</b>.<br>Potete fermarvi quando volete.",
+    html: t("Circa <b>30–45 minuti</b>.<br>Potete fermarvi quando volete."),
   },
 ];
 
@@ -521,8 +527,8 @@ function guideWhoLine() {
   const firstName = players.first !== null ? getPlayerName("first") : colors.first.name;
   const secondName = players.second !== null ? getPlayerName("second") : colors.second.name;
   return (
-    '<b style="color:' + colors.first.hex + '">' + escapeHtml(firstName) + "</b> legge · " +
-    '<b style="color:' + colors.second.hex + '">' + escapeHtml(secondName) + "</b> risponde"
+    '<b style="color:' + colors.first.hex + '">' + escapeHtml(firstName) + t("</b> legge · ") +
+    '<b style="color:' + colors.second.hex + '">' + escapeHtml(secondName) + t("</b> risponde")
   );
 }
 
@@ -568,9 +574,9 @@ function createGuideVisual(visual) {
   if (visual === "players") {
     return (
       '<div class="guidePlayers">' +
-      '<div class="guidePerson"><span class="guideCircle" style="--guideColor:' + first + '">📱</span>Legge</div>' +
+      '<div class="guidePerson"><span class="guideCircle" style="--guideColor:' + first + '">📱</span>' + t("Legge") + "</div>" +
       '<span class="guideArrow">➜</span>' +
-      '<div class="guidePerson"><span class="guideCircle" style="--guideColor:' + second + '">💬</span>Risponde</div>' +
+      '<div class="guidePerson"><span class="guideCircle" style="--guideColor:' + second + '">💬</span>' + t("Risponde") + "</div>" +
       "</div>"
     );
   }
@@ -578,16 +584,16 @@ function createGuideVisual(visual) {
   if (visual === "card") {
     const dot = '<span class="guideColorDot" style="background:' + first + '"></span>';
     return (
-      guideMiniCard(first, 2, "SPECCHIO", "MEDIA", guideWhoLine(), "Cosa ti fa ridere di me?",
+      guideMiniCard(first, 2, t("Specchio").toUpperCase(), t("Media").toUpperCase(), guideWhoLine(), t("Cosa ti fa ridere di me?"),
         guideBadge("1", "guideBadge--level") + guideBadge("2", "guideBadge--depth") +
         guideBadge("3", "guideBadge--border") + guideBadge("4", "guideBadge--mode") +
         guideBadge("5", "guideBadge--hearts")) +
       '<div class="guideLegend">' +
-      guideLegendRow("1", "Il <b>livello</b> del viaggio") +
-      guideLegendRow("2", "Quanto è <b>profonda</b> (anche la luna)") +
-      guideLegendRow("3", "Il <b>colore</b> " + dot + "è di chi tiene il telefono: <b>tocca a questa persona leggere</b>") +
-      guideLegendRow("4", "<b>Chi legge e chi risponde</b> (a volte rispondete a turno, o si prova a indovinare)") +
-      guideLegendRow("5", "Il <b>cuore</b>: salvate le carte che vi piacciono") +
+      guideLegendRow("1", t("Il <b>livello</b> del viaggio")) +
+      guideLegendRow("2", t("Quanto è <b>profonda</b> (anche la luna)")) +
+      guideLegendRow("3", t("Il <b>colore</b> ") + dot + t("è di chi tiene il telefono: <b>tocca a questa persona leggere</b>")) +
+      guideLegendRow("4", t("<b>Chi legge e chi risponde</b> (a volte rispondete a turno, o si prova a indovinare)")) +
+      guideLegendRow("5", t("Il <b>cuore</b>: salvate le carte che vi piacciono")) +
       "</div>"
     );
   }
@@ -601,9 +607,9 @@ function createGuideVisual(visual) {
     };
     return (
       '<div class="guideMoons">' +
-      moon(1, "Leggera", "per scaldarsi") +
-      moon(2, "Media", "più personale") +
-      moon(3, "Intensa", "arriva coperta") +
+      moon(1, t("Leggera"), t("per scaldarsi")) +
+      moon(2, t("Media"), t("più personale")) +
+      moon(3, t("Intensa"), t("arriva coperta")) +
       "</div>"
     );
   }
@@ -612,21 +618,21 @@ function createGuideVisual(visual) {
     return (
       '<div class="guideControls">' +
       '<div class="guideSwipeCard">' +
-      guideMiniCard(first, 1, "SPECCHIO", "LEGGERA", guideWhoLine(), "Qual è il tuo ricordo più bello di noi?", "") +
+      guideMiniCard(first, 1, t("Specchio").toUpperCase(), t("Leggera").toUpperCase(), guideWhoLine(), t("Qual è il tuo ricordo più bello di noi?"), "") +
       '<span class="guideFinger">👆</span><span class="guideSwipeArrow">⟵</span>' +
       guideBadge("1", "guideBadge--swipe") +
       "</div>" +
       '<div class="guideFakeButtons">' +
-      '<span class="guideFakeButton">Metti in sospeso' + guideBadge("3", "guideBadge--onButtonLeft") + "</span>" +
-      '<span class="guideFakeButton guideFakeButton--primary">Fatto, passa' + guideBadge("2", "guideBadge--onButtonRight") + "</span>" +
+      '<span class="guideFakeButton">' + t("Metti in sospeso") + guideBadge("3", "guideBadge--onButtonLeft") + "</span>" +
+      '<span class="guideFakeButton guideFakeButton--primary">' + t("Fatto, passa") + guideBadge("2", "guideBadge--onButtonRight") + "</span>" +
       "</div>" +
-      '<div class="guideFakeMore">⋯ Altro ' + guideBadge("4", "guideBadge--inline") + "</div>" +
+      '<div class="guideFakeMore">' + t("⋯ Altro") + " " + guideBadge("4", "guideBadge--inline") + "</div>" +
       "</div>" +
       '<div class="guideLegend">' +
-      guideLegendRow("1", "<b>Scorri la carta a sinistra</b>…") +
-      guideLegendRow("2", "…oppure tocca <b>Fatto, passa</b>: il telefono passa all'altra persona") +
-      guideLegendRow("3", "<b>Metti in sospeso</b>: una domanda per un'altra sera") +
-      guideLegendRow("4", "<b>Altro</b>: pausa, più a fondo, chiudere la serata") +
+      guideLegendRow("1", t("<b>Scorri la carta a sinistra</b>…")) +
+      guideLegendRow("2", t("…oppure tocca <b>Fatto, passa</b>: il telefono passa all'altra persona")) +
+      guideLegendRow("3", t("<b>Metti in sospeso</b>: una domanda per un'altra sera")) +
+      guideLegendRow("4", t("<b>Altro</b>: pausa, più a fondo, chiudere la serata")) +
       "</div>"
     );
   }
@@ -641,10 +647,10 @@ function createGuideVisual(visual) {
     const line = '<div class="guideStageLine"></div>';
     return (
       '<div class="guideTimeline">' +
-      stage("☕", "Riscaldamento", "3 carte leggere") + line +
-      stage("🌗", "Come vi sentite?", "scegliete insieme quanto andare a fondo") + line +
-      stage("💬", "Le domande", "10 carte: salgono piano e poi scendono") + line +
-      stage("🌙", "Buonanotte", "un piccolo saluto per chiudere") +
+      stage("☕", t("Riscaldamento"), t("3 carte leggere")) + line +
+      stage("🌗", t("Come vi sentite?"), t("scegliete insieme quanto andare a fondo")) + line +
+      stage("💬", t("Le domande"), t("10 carte: salgono piano e poi scendono")) + line +
+      stage("🌙", t("Buonanotte"), t("un piccolo saluto per chiudere")) +
       "</div>"
     );
   }
@@ -665,7 +671,7 @@ function renderTutorialStep(stepIndex, position, totalSteps, lastButtonLabel, ca
   const isLast = position === totalSteps - 1;
 
   document.getElementById("tutorialCounter").textContent =
-    (position + 1) + " di " + totalSteps;
+    (position + 1) + t(" di ") + totalSteps;
   document.getElementById("tutorialTitle").textContent = step.title;
 
   // Il disegno e il testo (HTML scritto da noi, nessun testo arriva dall'esterno)
@@ -689,7 +695,7 @@ function renderTutorialStep(stepIndex, position, totalSteps, lastButtonLabel, ca
   document.getElementById("tutorialBack").style.visibility = isFirst ? "hidden" : "visible";
   document.getElementById("tutorialSkip").style.visibility =
     (isLast || !canSkip) ? "hidden" : "visible";
-  document.getElementById("tutorialNext").textContent = isLast ? lastButtonLabel : "Avanti";
+  document.getElementById("tutorialNext").textContent = isLast ? lastButtonLabel : t("Avanti");
 
   // Ogni scheda riparte dall'alto (su telefoni piccoli la pagina può scorrere)
   window.scrollTo(0, 0);
@@ -703,22 +709,22 @@ function renderTutorialStep(stepIndex, position, totalSteps, lastButtonLabel, ca
 
 // Cosa dicono i fumetti per ogni modalità (la chiave è quella dei file JSON)
 const MODE_EXPLANATIONS = {
-  self: "Leggi la domanda ad alta voce: risponde l'altra persona. Poi «Fatto, passa».",
-  together: "Leggi la domanda: poi rispondete a turno, una persona alla volta.",
-  guessOther: "Leggi la domanda: l'altra persona prova a indovinare cosa risponderesti tu. Poi le dici se ci ha preso.",
+  self: t("Leggi la domanda ad alta voce: risponde l'altra persona. Poi «Fatto, passa»."),
+  together: t("Leggi la domanda: poi rispondete a turno, una persona alla volta."),
+  guessOther: t("Leggi la domanda: l'altra persona prova a indovinare cosa risponderesti tu. Poi le dici se ci ha preso."),
 };
 
 const BONUS_MODE_EXPLANATIONS = {
-  self: "Questa la fa chi tiene il telefono.",
-  together: "Questa la fate insieme.",
-  guessOther: "Questa la fate insieme.",
+  self: t("Questa la fa chi tiene il telefono."),
+  together: t("Questa la fate insieme."),
+  guessOther: t("Questa la fate insieme."),
 };
 
 // Una frase per livello, per il fumetto sul nome del livello
 const LEVEL_SHORT_EXPLANATIONS = {
-  1: "Specchio, il primo livello: come ti vedo, come mi vedi.",
-  2: "Radici, il secondo livello: sogni, paure, cose non dette.",
-  3: "Rifugio, il terzo livello: sentirsi al sicuro, prendersi cura a vicenda.",
+  1: t("Specchio, il primo livello: come ti vedo, come mi vedi."),
+  2: t("Radici, il secondo livello: sogni, paure, cose non dette."),
+  3: t("Rifugio, il terzo livello: sentirsi al sicuro, prendersi cura a vicenda."),
 };
 
 // Per far sparire il fumetto da solo dopo qualche secondo
@@ -733,7 +739,7 @@ let tooltipTimer = null;
  */
 function getExplanation(part, card, kind) {
   if (part === "intensity") {
-    return "La luna dietro la carta dice quanto va a fondo la domanda: falce = leggera, mezza luna = più personale, luna piena = intensa.";
+    return t("La luna dietro la carta dice quanto va a fondo la domanda: falce = leggera, mezza luna = più personale, luna piena = intensa.");
   }
 
   if (part === "mode") {
@@ -742,13 +748,13 @@ function getExplanation(part, card, kind) {
 
   // part === "level": dipende dal tipo di carta
   if (kind === "warmup") {
-    return "Riscaldamento: 3 carte leggere per arrivare alla serata e raccontarvi la giornata.";
+    return t("Riscaldamento: 3 carte leggere per arrivare alla serata e raccontarvi la giornata.");
   }
   if (kind === "bonus") {
-    return "Una pausa: un gesto o un respiro, per restare in contatto. Fatela o saltatela, come vi va.";
+    return t("Una pausa: un gesto o un respiro, per restare in contatto. Fatela o saltatela, come vi va.");
   }
   if (card.isFinal) {
-    return "L'ultima carta del viaggio.";
+    return t("L'ultima carta del viaggio.");
   }
   return LEVEL_SHORT_EXPLANATIONS[card.level];
 }

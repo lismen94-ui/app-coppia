@@ -72,14 +72,14 @@ function setupNavigationButtons() {
 // (rosso → giallo → verde → blu → viola), così si distinguono bene tra loro,
 // pur restando morbidi sullo sfondo scuro.
 const PASTEL_COLORS = [
-  { id: "coral", name: "Corallo", hex: "#f4a9a2" },
-  { id: "honey", name: "Miele", hex: "#f3d48c" },
-  { id: "pistachio", name: "Pistacchio", hex: "#d0e4a2" },
-  { id: "sage", name: "Salvia", hex: "#a9dbbc" },
-  { id: "teal", name: "Acquamarina", hex: "#a0dade" },
-  { id: "sky", name: "Cielo", hex: "#aac5f2" },
-  { id: "lavender", name: "Lavanda", hex: "#c5b5f0" },
-  { id: "orchid", name: "Orchidea", hex: "#f0b3d8" },
+  { id: "coral", name: t("Corallo"), hex: "#f4a9a2" },
+  { id: "honey", name: t("Miele"), hex: "#f3d48c" },
+  { id: "pistachio", name: t("Pistacchio"), hex: "#d0e4a2" },
+  { id: "sage", name: t("Salvia"), hex: "#a9dbbc" },
+  { id: "teal", name: t("Acquamarina"), hex: "#a0dade" },
+  { id: "sky", name: t("Cielo"), hex: "#aac5f2" },
+  { id: "lavender", name: t("Lavanda"), hex: "#c5b5f0" },
+  { id: "orchid", name: t("Orchidea"), hex: "#f0b3d8" },
 ];
 
 // Qui ricordiamo cosa hanno scelto i due giocatori.
@@ -208,7 +208,7 @@ function updateChosenColorLabel(playerKey, labelId) {
   const label = document.getElementById(labelId);
 
   if (players[playerKey] === null) {
-    label.textContent = "Scegli un colore";
+    label.textContent = t("Scegli un colore");
   } else {
     label.textContent = findColorById(players[playerKey]).name;
   }
@@ -265,14 +265,14 @@ function showCardWithRulesIfNeeded(card) {
     heartRulesShown = true;
     saveGame();
     showPrompt({
-      title: "Regole del cuore",
+      title: t("Regole del cuore"),
       text:
-        "Ascolta senza difenderti.\n" +
-        "Non esiste una risposta giusta.\n" +
-        "Ogni carta si può mettere in sospeso.\n" +
-        "Quello che viene detto qui, resta qui.",
+        t("Ascolta senza difenderti.\n") +
+        t("Non esiste una risposta giusta.\n") +
+        t("Ogni carta si può mettere in sospeso.\n") +
+        t("Quello che viene detto qui, resta qui."),
       buttons: [
-        { label: "Ci siamo", style: "primary", onClick: function () { displayCard(card); } },
+        { label: t("Ci siamo"), style: "primary", onClick: function () { displayCard(card); } },
       ],
     });
     return;
@@ -332,17 +332,17 @@ function updateGameButtons() {
   const fromSkipped = currentCardSource === "skipped";
 
   if (currentCardKind === "bonus") {
-    nextButton.textContent = "Fatto";
-    skipButton.textContent = "Salta";
-    closeButton.textContent = "Chiudi la serata";
+    nextButton.textContent = t("Fatto");
+    skipButton.textContent = t("Salta");
+    closeButton.textContent = t("Chiudi la serata");
   } else if (fromSkipped) {
-    nextButton.textContent = "Fatto";
-    skipButton.textContent = "Lasciala in sospeso";
-    closeButton.textContent = "Torna all'elenco";
+    nextButton.textContent = t("Fatto");
+    skipButton.textContent = t("Lasciala in sospeso");
+    closeButton.textContent = t("Torna all'elenco");
   } else {
-    nextButton.textContent = "Fatto, passa";
-    skipButton.textContent = "Metti in sospeso";
-    closeButton.textContent = "Chiudi la serata";
+    nextButton.textContent = t("Fatto, passa");
+    skipButton.textContent = t("Metti in sospeso");
+    closeButton.textContent = t("Chiudi la serata");
   }
 
   // "Più a fondo" non serve sulle carte bonus né su quelle riaperte dalle domande in sospeso
@@ -364,7 +364,7 @@ function showLevelIntro(level, onContinue) {
     title: LEVEL_NAMES[level],
     text: LEVEL_DESCRIPTIONS[level],
     buttons: [
-      { label: "Entriamo", style: "primary", onClick: onContinue },
+      { label: t("Entriamo"), style: "primary", onClick: onContinue },
     ],
   });
 }
@@ -380,7 +380,7 @@ function showLevelIntro(level, onContinue) {
 function startEvening() {
   // Sicurezza: se le carte non sono state caricate, non si può giocare
   if (deck.questions.length === 0) {
-    alert("Le carte non sono ancora pronte. Riprova tra un attimo.");
+    alert(t("Le carte non sono ancora pronte. Riprova tra un attimo."));
     return;
   }
 
@@ -412,18 +412,18 @@ function beginEvening() {
  */
 function showInitialPact() {
   showPrompt({
-    title: "Prima di iniziare, parlatene insieme",
+    title: t("Prima di iniziare, parlatene insieme"),
     text:
-      "Perché avete voglia di fare questo viaggio, proprio adesso?\n\n" +
-      "Come sta la vostra coppia in questo periodo: serena, stanca, in difficoltà?\n\n" +
-      "C'è un argomento che per ora preferite lasciare fuori dal gioco?\n\n" +
-      "Cosa farete se una domanda fa male? (fermarvi, abbracciarvi, riprendere un'altra sera…)\n\n" +
-      "Questo gioco può aiutarvi a parlarvi, ma non sostituisce un terapeuta di coppia. " +
-      "Se state attraversando un momento molto difficile, può essere il momento " +
-      "di farsi accompagnare da un professionista.",
+      t("Perché avete voglia di fare questo viaggio, proprio adesso?\n\n") +
+      t("Come sta la vostra coppia in questo periodo: serena, stanca, in difficoltà?\n\n") +
+      t("C'è un argomento che per ora preferite lasciare fuori dal gioco?\n\n") +
+      t("Cosa farete se una domanda fa male? (fermarvi, abbracciarvi, riprendere un'altra sera…)\n\n") +
+      t("Questo gioco può aiutarvi a parlarvi, ma non sostituisce un terapeuta di coppia. ") +
+      t("Se state attraversando un momento molto difficile, può essere il momento ") +
+      t("di farsi accompagnare da un professionista."),
     buttons: [
       {
-        label: "Ci siamo",
+        label: t("Ci siamo"),
         style: "primary",
         onClick: function () {
           pactAccepted = true;
@@ -432,7 +432,7 @@ function showInitialPact() {
         },
       },
       {
-        label: "Ne riparliamo un'altra volta",
+        label: t("Ne riparliamo un'altra volta"),
         style: "ghost",
         onClick: function () { showScreen("screenHome"); },
       },
@@ -454,12 +454,12 @@ function askEveningMood() {
   }
 
   showPrompt({
-    title: "Come vi sentite stasera?",
-    text: "Parlatene un attimo, e scegliete insieme.",
+    title: t("Come vi sentite stasera?"),
+    text: t("Parlatene un attimo, e scegliete insieme."),
     buttons: [
-      { label: "🌙 Serata leggera — niente carte intense", style: "outline", onClick: chooseMood("light") },
-      { label: "🌗 Come viene — il ritmo normale", style: "outline", onClick: chooseMood("normal") },
-      { label: "🌕 Andiamo a fondo — più carte intense", style: "outline", onClick: chooseMood("deep") },
+      { label: t("🌙 Serata leggera — niente carte intense"), style: "outline", onClick: chooseMood("light") },
+      { label: t("🌗 Come viene — il ritmo normale"), style: "outline", onClick: chooseMood("normal") },
+      { label: t("🌕 Andiamo a fondo — più carte intense"), style: "outline", onClick: chooseMood("deep") },
     ],
   });
 }
@@ -629,12 +629,12 @@ function askToGoDeeper() {
   const nextLevelName = LEVEL_NAMES[currentLevel + 1];
 
   showPrompt({
-    title: "Volete andare più a fondo?",
-    text: "Siete in " + thisLevelName + ". Il prossimo livello è " + nextLevelName + ".",
+    title: t("Volete andare più a fondo?"),
+    text: t("Siete in ") + thisLevelName + t(". Il prossimo livello è ") + nextLevelName + ".",
     buttons: [
-      { label: "Parliamone", style: "primary", onClick: askConsentToGoDeeper },
+      { label: t("Parliamone"), style: "primary", onClick: askConsentToGoDeeper },
       {
-        label: "Restiamo in " + thisLevelName,
+        label: t("Restiamo in ") + thisLevelName,
         style: "ghost",
         onClick: function () {
           stayAtCurrentLevel();
@@ -655,14 +655,14 @@ function askConsentToGoDeeper() {
   const nextLevelName = LEVEL_NAMES[nextLevel];
 
   showPrompt({
-    title: "Prima di scendere in " + nextLevelName,
+    title: t("Prima di scendere in ") + nextLevelName,
     text:
       LEVEL_DESCRIPTIONS[nextLevel] + "\n\n" +
-      "Parlatene: è il momento giusto per voi due?\n" +
-      "Se anche solo una persona ha dei dubbi, si resta. Non è una gara.",
+      t("Parlatene: è il momento giusto per voi due?\n") +
+      t("Se anche solo una persona ha dei dubbi, si resta. Non è una gara."),
     buttons: [
       {
-        label: "Sì, scendiamo insieme",
+        label: t("Sì, scendiamo insieme"),
         style: "primary",
         onClick: function () {
           goDeeper();
@@ -670,7 +670,7 @@ function askConsentToGoDeeper() {
         },
       },
       {
-        label: "Restiamo in " + thisLevelName,
+        label: t("Restiamo in ") + thisLevelName,
         style: "ghost",
         onClick: function () {
           stayAtCurrentLevel();
@@ -700,14 +700,14 @@ function goDeeperFromButton() {
  */
 function askToEndEvening() {
   showPrompt({
-    title: "Per stasera può bastare",
+    title: t("Per stasera può bastare"),
     text:
-      "Avete fatto " + getEveningCardCount() + " carte.\n" +
-      "Potete chiudere qui e riprendere un'altra sera, oppure continuare ancora un po'.",
+      t("Avete fatto ") + getEveningCardCount() + t(" carte.\n") +
+      t("Potete chiudere qui e riprendere un'altra sera, oppure continuare ancora un po'."),
     buttons: [
-      { label: "Chiudiamo qui", style: "primary", onClick: showClosingRitual },
+      { label: t("Chiudiamo qui"), style: "primary", onClick: showClosingRitual },
       {
-        label: "Continuiamo",
+        label: t("Continuiamo"),
         style: "ghost",
         onClick: function () {
           continueEvening();
@@ -723,13 +723,13 @@ function askToEndEvening() {
  */
 function showClosingRitual() {
   showPrompt({
-    title: "Prima di salutarvi",
+    title: t("Prima di salutarvi"),
     text:
-      "A turno, dite una cosa che avete apprezzato stasera della persona che avete accanto.\n\n" +
-      "Poi, se vi va, un abbraccio.",
+      t("A turno, dite una cosa che avete apprezzato stasera della persona che avete accanto.\n\n") +
+      t("Poi, se vi va, un abbraccio."),
     buttons: [
       {
-        label: "Buonanotte 🌙",
+        label: t("Buonanotte 🌙"),
         style: "primary",
         onClick: function () {
           clearSavedEvening(); // la serata è finita: non c'è niente da riprendere
@@ -762,20 +762,20 @@ function closeEvening() {
 function askToRestartJourney() {
   clearSavedEvening();
   showPrompt({
-    title: "Avete completato il viaggio ✨",
+    title: t("Avete completato il viaggio ✨"),
     text:
-      "Avete attraversato tutte le domande.\n" +
-      "Potete ricominciare da capo: le stesse domande, tra qualche mese, possono avere risposte nuove.",
+      t("Avete attraversato tutte le domande.\n") +
+      t("Potete ricominciare da capo: le stesse domande, tra qualche mese, possono avere risposte nuove."),
     buttons: [
       {
-        label: "Ricominciamo",
+        label: t("Ricominciamo"),
         style: "primary",
         onClick: function () {
           restartJourney();
           showLevelIntro(currentLevel, beginEvening);
         },
       },
-      { label: "Torna alla home", style: "ghost", onClick: function () { showScreen("screenHome"); } },
+      { label: t("Torna alla home"), style: "ghost", onClick: function () { showScreen("screenHome"); } },
     ],
   });
 }
@@ -892,13 +892,13 @@ function openTutorial(returnScreen, mode) {
  * a seconda di dove si torna: "Scegliamo i colori", "Torniamo a giocare"…
  */
 function showTutorialStep() {
-  let lastButtonLabel = "Ho capito";
+  let lastButtonLabel = t("Ho capito");
   if (tutorialReturnScreen === "screenSetup") {
-    lastButtonLabel = "Scegliamo i colori";
+    lastButtonLabel = t("Scegliamo i colori");
   } else if (tutorialReturnScreen === "screenGame") {
-    lastButtonLabel = "Torniamo a giocare";
+    lastButtonLabel = t("Torniamo a giocare");
   } else if (afterTutorialAction !== null) {
-    lastButtonLabel = "Ho capito, iniziamo";
+    lastButtonLabel = t("Ho capito, iniziamo");
   }
   const stepNumber = tutorialStepList[tutorialStepIndex];
   renderTutorialStep(stepNumber, tutorialStepIndex, tutorialTotalSteps, lastButtonLabel, tutorialCanSkip); // sta in ui.js
@@ -1150,16 +1150,16 @@ function onBackButton() {
  */
 function askToLeaveEvening() {
   showPrompt({
-    title: "Volete uscire dalla serata?",
-    text: "La serata resta salvata: dalla home potete riprenderla dalla stessa carta.",
+    title: t("Volete uscire dalla serata?"),
+    text: t("La serata resta salvata: dalla home potete riprenderla dalla stessa carta."),
     buttons: [
       {
-        label: "Continuiamo a giocare",
+        label: t("Continuiamo a giocare"),
         style: "primary",
         onClick: function () { displayCard(currentCard); },
       },
       {
-        label: "Esci",
+        label: t("Esci"),
         style: "ghost",
         onClick: function () { showScreen("screenHome"); },
       },
@@ -1202,8 +1202,8 @@ function showFirstTimeTip() {
   setTimeout(function () {
     showTooltip(
       document.getElementById("cardMode"),
-      "Suggerimento: toccate le scritte sulla carta per sapere cosa significano. " +
-      "Il «?» in alto riapre la guida."
+      t("Suggerimento: toccate le scritte sulla carta per sapere cosa significano. ") +
+      t("Il «?» in alto riapre la guida.")
     );
   }, 600);
 }
@@ -1254,7 +1254,7 @@ function showReviewCard() {
   document.getElementById("eveningProgress").innerHTML = ""; // i puntini riguardano la carta di adesso
 
   document.getElementById("reviewLabel").textContent =
-    "Stasera · carta " + (reviewIndex + 1) + " di " + countPreviousCards();
+    t("Stasera · carta ") + (reviewIndex + 1) + t(" di ") + countPreviousCards();
   document.getElementById("reviewPrevious").disabled = reviewIndex === 0;
 }
 
@@ -1339,7 +1339,7 @@ let setupMode = "evening";
 function setSetupMode(mode) {
   setupMode = mode;
   document.getElementById("buttonStartEvening").textContent =
-    mode === "settings" ? "Salva i colori" : "Iniziamo";
+    mode === "settings" ? t("Salva i colori") : t("Iniziamo");
 }
 
 /**
@@ -1374,10 +1374,10 @@ function resetHints() {
   seenHints = [];
   saveGame();
   showPrompt({
-    title: "Fatto",
-    text: "Il suggerimento iniziale ricomparirà alla prossima carta.",
+    title: t("Fatto"),
+    text: t("Il suggerimento iniziale ricomparirà alla prossima carta."),
     buttons: [
-      { label: "Ok", style: "primary", onClick: function () { showScreen("screenSettings"); } },
+      { label: t("Ok"), style: "primary", onClick: function () { showScreen("screenSettings"); } },
     ],
   });
 }
@@ -1398,7 +1398,7 @@ async function prepareDeck() {
 
   if (loadedOk) {
     const totalCards = deck.questions.length + deck.warmups.length + deck.bonuses.length;
-    statusLabel.textContent = totalCards + " carte pronte";
+    statusLabel.textContent = totalCards + t(" carte pronte");
     updateJourneyStatus(); // ora che le carte ci sono, possiamo dire a che punto siete
     updateResumeButton();  // e se c'è una serata da riprendere
 
@@ -1410,7 +1410,7 @@ async function prepareDeck() {
       "| " + LEVEL_NAMES[3] + ":", countQuestionsByLevel(3)
     );
   } else {
-    statusLabel.textContent = "Non riesco a caricare le carte. L'app è aperta con Live Server?";
+    statusLabel.textContent = t("Non riesco a caricare le carte. L'app è aperta con Live Server?");
     statusLabel.classList.add("deckStatus--error");
   }
 }
@@ -1433,7 +1433,7 @@ function registerServiceWorker() {
     });
     if (lunaCache) {
       document.getElementById("appVersion").textContent =
-        "Versione " + lunaCache.replace("luna-v", "");
+        t("Versione ") + lunaCache.replace("luna-v", "");
     }
   });
 
@@ -1460,6 +1460,11 @@ document.getElementById("nameFirst").addEventListener("input", function (event) 
 document.getElementById("nameSecond").addEventListener("input", function (event) {
   playerNames.second = event.target.value;
   saveGame();
+});
+
+// Cambia lingua: dall'italiano all'inglese e viceversa (setLanguage sta in i18n.js)
+document.getElementById("settingsLanguage").addEventListener("click", function () {
+  setLanguage(currentLanguage === "it" ? "en" : "it");
 });
 
 document.getElementById("buttonNextTurn").addEventListener("click", goToNextTurn);
@@ -1645,7 +1650,7 @@ document.querySelectorAll(".filterButton").forEach(function (button) {
 // "Ricomincia da zero": chiediamo conferma, perché si perde tutto
 document.getElementById("buttonEraseData").addEventListener("click", function () {
   const confirmed = confirm(
-    "Vuoi davvero cancellare tutto? Colori, carte giocate, in sospeso e preferite verranno eliminati."
+    t("Vuoi davvero cancellare tutto? Colori, carte giocate, in sospeso e preferite verranno eliminati.")
   );
   if (confirmed) {
     eraseAllData();

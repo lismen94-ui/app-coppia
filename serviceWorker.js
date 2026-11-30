@@ -17,7 +17,7 @@
 
 // Il nome della "scatola" dove teniamo le copie.
 // Se un giorno serve buttare via tutte le copie vecchie, basta cambiare v1 in v2.
-const CACHE_NAME = "luna-v30"; // v30: nomi facoltativi e riga "chi legge · chi risponde"
+const CACHE_NAME = "luna-v31"; // v31: versione inglese
 
 // I file indispensabili: li salviamo subito, alla prima apertura,
 // così l'app funziona offline anche se non avete ancora visitato ogni schermata.
@@ -28,6 +28,7 @@ const FILES_TO_CACHE = [
   "./css/style.css",
   "./fonts/caveat.ttf",
   "./fonts/sora.ttf",
+  "./js/i18n.js",
   "./js/gameEngine.js",
   "./js/storage.js",
   "./js/ui.js",
@@ -36,6 +37,9 @@ const FILES_TO_CACHE = [
   "./data/questionCards.json",
   "./data/warmupCards.json",
   "./data/bonusCards.json",
+  "./data/en/questionCards.json",
+  "./data/en/warmupCards.json",
+  "./data/en/bonusCards.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/favicon-32.png",

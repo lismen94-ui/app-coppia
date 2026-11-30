@@ -6,21 +6,21 @@
 // I nomi dei tre livelli. Nei dati il livello è solo un numero (1, 2, 3):
 // il nome lo prendiamo da qui. Per rinominare un livello basta cambiarlo in questo punto.
 const LEVEL_NAMES = {
-  1: "Specchio", // lo sguardo dell'altro: come mi vedi
-  2: "Radici",   // il mondo interiore: sogni, paure, rinunce
-  3: "Rifugio",  // bisogni, sicurezza emotiva, cura
+  1: t("Specchio"), // lo sguardo dell'altro: come mi vedi
+  2: t("Radici"),   // il mondo interiore: sogni, paure, rinunce
+  3: t("Rifugio"),  // bisogni, sicurezza emotiva, cura
 };
 
 // La presentazione di ogni livello: compare quando ci si entra.
 const LEVEL_DESCRIPTIONS = {
-  1: "Prima di guardarvi dentro, guardatevi.\n" +
-     "Qui scoprite come vi vede l'altra persona: le piccole cose che nota, " +
-     "quello che dà per scontato, quello che non vi ha mai detto.",
-  2: "Qui si scende sotto la superficie: sogni messi da parte, paure, rinunce, cose non dette.\n" +
-     "Alcune domande saranno intense. Andate piano: non c'è fretta e non c'è una risposta giusta.",
-  3: "Dopo aver visto le radici, si costruisce il rifugio: " +
-     "cosa vi fa sentire al sicuro, di cosa avete bisogno, " +
-     "come prendervi cura a vicenda.",
+  1: t("Prima di guardarvi dentro, guardatevi.\n") +
+     t("Qui scoprite come vi vede l'altra persona: le piccole cose che nota, ") +
+     t("quello che dà per scontato, quello che non vi ha mai detto."),
+  2: t("Qui si scende sotto la superficie: sogni messi da parte, paure, rinunce, cose non dette.\n") +
+     t("Alcune domande saranno intense. Andate piano: non c'è fretta e non c'è una risposta giusta."),
+  3: t("Dopo aver visto le radici, si costruisce il rifugio: ") +
+     t("cosa vi fa sentire al sicuro, di cosa avete bisogno, ") +
+     t("come prendervi cura a vicenda."),
 };
 
 // =========================================================
@@ -83,9 +83,12 @@ async function loadAllCards() {
   // try/catch: "prova a fare questo; se qualcosa va storto, non far crollare l'app,
   // ma esegui il blocco catch".
   try {
-    deck.questions = await loadJsonFile("data/questionCards.json");
-    deck.warmups = await loadJsonFile("data/warmupCards.json");
-    deck.bonuses = await loadJsonFile("data/bonusCards.json");
+    // Le carte in inglese stanno in data/en/, quelle italiane direttamente in data/
+    // (currentLanguage sta in i18n.js)
+    const folder = currentLanguage === "en" ? "data/en/" : "data/";
+    deck.questions = await loadJsonFile(folder + "questionCards.json");
+    deck.warmups = await loadJsonFile(folder + "warmupCards.json");
+    deck.bonuses = await loadJsonFile(folder + "bonusCards.json");
 
     console.log(
       "Carte caricate:",

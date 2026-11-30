@@ -191,6 +191,8 @@
       <button id="settingsColors" class="button button--outline">🎨 Cambia i vostri colori</button>
       <button id="settingsTutorial" class="button button--outline">📖 Come si gioca</button>
       <button id="settingsHints" class="button button--outline">💡 Rivedi il suggerimento iniziale</button>
+      <!-- Cambia lingua: italiano ↔ inglese (vedi setLanguage in js/i18n.js) -->
+      <button id="settingsLanguage" class="button button--outline">🌐 Lingua: Italiano</button>
     </div>
 
     <!-- La zona delicata: separata e in fondo, per non toccarla per sbaglio -->
@@ -281,6 +283,8 @@
        poi storage.js (il salvataggio), ui.js (come si disegnano),
        infine script.js (che usa tutti gli altri).
        Con "defer" vengono eseguiti esattamente in questo ordine. -->
+  <!-- i18n.js per primo: le lingue servono a tutti gli altri file -->
+  <script src="js/i18n.js" defer></script>
   <script src="js/gameEngine.js" defer></script>
   <script src="js/storage.js" defer></script>
   <script src="js/ui.js" defer></script>

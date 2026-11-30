@@ -1,0 +1,302 @@
+[
+  {
+    "id": "B01",
+    "type": "calm",
+    "mode": "together",
+    "text": "Look into each other's eyes in silence for one minute."
+  },
+  {
+    "id": "B02",
+    "type": "calm",
+    "mode": "together",
+    "text": "Stay silent for thirty seconds, holding hands."
+  },
+  {
+    "id": "B03",
+    "type": "calm",
+    "mode": "together",
+    "text": "Five slow breaths together, finding the same rhythm."
+  },
+  {
+    "id": "B04",
+    "type": "calm",
+    "mode": "self",
+    "text": "Close your eyes: the other person strokes your hand until you open them again."
+  },
+  {
+    "id": "B05",
+    "type": "calm",
+    "mode": "together",
+    "text": "Forehead to forehead, for a few breaths."
+  },
+  {
+    "id": "B06",
+    "type": "calm",
+    "mode": "together",
+    "text": "Hug for twenty seconds, without talking."
+  },
+  {
+    "id": "B07",
+    "type": "calm",
+    "mode": "self",
+    "text": "Place your hand on the other person's heart and feel it beating for a while."
+  },
+  {
+    "id": "B08",
+    "type": "calm",
+    "mode": "together",
+    "text": "Sit back to back and breathe together for one minute."
+  },
+  {
+    "id": "B09",
+    "type": "calm",
+    "mode": "self",
+    "text": "Give the other person a one-minute shoulder massage."
+  },
+  {
+    "id": "B10",
+    "type": "calm",
+    "mode": "together",
+    "text": "Interlace your fingers and stay like that until the next card."
+  },
+  {
+    "id": "B11",
+    "type": "calm",
+    "mode": "self",
+    "text": "Write three words that describe the other person and show them."
+  },
+  {
+    "id": "B12",
+    "type": "calm",
+    "mode": "self",
+    "text": "Tell the other person one thing you admire about them."
+  },
+  {
+    "id": "B13",
+    "type": "calm",
+    "mode": "together",
+    "text": "Take turns saying: “Thank you for telling me.”"
+  },
+  {
+    "id": "B14",
+    "type": "calm",
+    "mode": "self",
+    "text": "Finish the sentence: “Right now, what I feel for you is…”"
+  },
+  {
+    "id": "B15",
+    "type": "calm",
+    "mode": "self",
+    "text": "Tell the other person one thing you're certain of about the two of you."
+  },
+  {
+    "id": "B16",
+    "type": "calm",
+    "mode": "self",
+    "text": "Whisper in the other person's ear something you love about the way they are."
+  },
+  {
+    "id": "B17",
+    "type": "calm",
+    "mode": "self",
+    "text": "Ask the other person “What do you need right now?” and listen without commenting."
+  },
+  {
+    "id": "B18",
+    "type": "calm",
+    "mode": "together",
+    "text": "One hand each on your chest: notice how you're breathing after that question."
+  },
+  {
+    "id": "B19",
+    "type": "calm",
+    "mode": "self",
+    "text": "Reassure the other person with a sentence that starts with “I'm staying…”"
+  },
+  {
+    "id": "B20",
+    "type": "calm",
+    "mode": "together",
+    "text": "Take turns saying: “What I felt most from you was…”"
+  },
+  {
+    "id": "B21",
+    "type": "calm",
+    "mode": "self",
+    "text": "Repeat in your own words what the other person just said. Then they tell you if you understood."
+  },
+  {
+    "id": "B22",
+    "type": "calm",
+    "mode": "self",
+    "text": "Tell the other person: “You don't have to explain anything right now. I'm here.”"
+  },
+  {
+    "id": "B23",
+    "type": "calm",
+    "mode": "together",
+    "text": "If an answer touched you, show it with a gesture instead of words."
+  },
+  {
+    "id": "B24",
+    "type": "calm",
+    "mode": "together",
+    "text": "Choose a “safe word” together to use in difficult moments."
+  },
+  {
+    "id": "B25",
+    "type": "calm",
+    "mode": "self",
+    "text": "Promise the other person one small, concrete gesture for tomorrow."
+  },
+  {
+    "id": "B26",
+    "type": "breath",
+    "mode": "together",
+    "text": "Tell each other about the time you laughed the most together."
+  },
+  {
+    "id": "B27",
+    "type": "breath",
+    "mode": "self",
+    "text": "Impersonate the other person doing something typically them. With love."
+  },
+  {
+    "id": "B28",
+    "type": "breath",
+    "mode": "together",
+    "text": "Take a photo together, right now, just as you are."
+  },
+  {
+    "id": "B29",
+    "type": "breath",
+    "mode": "together",
+    "text": "Choose a song and listen to it together from start to finish."
+  },
+  {
+    "id": "B30",
+    "type": "breath",
+    "mode": "self",
+    "text": "Pull faces at the other person until they smile."
+  },
+  {
+    "id": "B31",
+    "type": "breath",
+    "mode": "together",
+    "text": "Say out loud a place you'd like to run away to tomorrow."
+  },
+  {
+    "id": "B32",
+    "type": "breath",
+    "mode": "self",
+    "text": "Tell a story from your childhood that would make the other person laugh."
+  },
+  {
+    "id": "B33",
+    "type": "breath",
+    "mode": "self",
+    "text": "Make the other person something to drink, then come back to the game."
+  },
+  {
+    "id": "B34",
+    "type": "breath",
+    "mode": "together",
+    "text": "Stand up, stretch and sit back down a little closer."
+  },
+  {
+    "id": "B35",
+    "type": "breath",
+    "mode": "together",
+    "text": "A one-minute break: a sip of water, then off you go again."
+  },
+  {
+    "id": "B36",
+    "type": "breath",
+    "mode": "together",
+    "text": "Take turns saying one thing you're grateful to the other person for today."
+  },
+  {
+    "id": "B37",
+    "type": "breath",
+    "mode": "self",
+    "text": "Thank the other person for something they did this week."
+  },
+  {
+    "id": "B38",
+    "type": "breath",
+    "mode": "together",
+    "text": "Take turns naming a moment from this evening you want to remember."
+  },
+  {
+    "id": "B39",
+    "type": "breath",
+    "mode": "together",
+    "text": "Choose something to do together before the end of the month."
+  },
+  {
+    "id": "B40",
+    "type": "breath",
+    "mode": "self",
+    "text": "Write a one-line note and hide it where the other person will find it tomorrow."
+  },
+  {
+    "id": "B41",
+    "type": "breath",
+    "mode": "together",
+    "text": "Decide when you'll play next."
+  },
+  {
+    "id": "B42",
+    "type": "breath",
+    "mode": "self",
+    "text": "Write the other person a message right now, to read tomorrow morning."
+  },
+  {
+    "id": "B43",
+    "type": "breath",
+    "mode": "self",
+    "text": "Draw the other person in thirty seconds, without looking at the paper."
+  },
+  {
+    "id": "B44",
+    "type": "breath",
+    "mode": "together",
+    "text": "Make up a secret name for your relationship together."
+  },
+  {
+    "id": "B45",
+    "type": "breath",
+    "mode": "self",
+    "text": "Describe the other person as if they were a landscape."
+  },
+  {
+    "id": "B46",
+    "type": "breath",
+    "mode": "together",
+    "text": "Take turns picking an object in the room that represents the other person, and explain why."
+  },
+  {
+    "id": "B47",
+    "type": "breath",
+    "mode": "together",
+    "text": "On three, both say the first word that comes to mind about the other person."
+  },
+  {
+    "id": "B48",
+    "type": "breath",
+    "mode": "self",
+    "text": "Tell the other person how you'd describe the two of you to someone you trust."
+  },
+  {
+    "id": "B49",
+    "type": "breath",
+    "mode": "together",
+    "text": "Take turns naming a quality of the other person that starts with your own initial."
+  },
+  {
+    "id": "B50",
+    "type": "breath",
+    "mode": "together",
+    "text": "Together, write a single sentence that describes your relationship today."
+  }
+]

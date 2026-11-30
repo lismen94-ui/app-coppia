@@ -1,0 +1,252 @@
+[
+  {
+    "id": "R01",
+    "mode": "self",
+    "text": "What's stayed with you from today?"
+  },
+  {
+    "id": "R02",
+    "mode": "together",
+    "text": "Take turns: in one word, what mood are you bringing to this evening?"
+  },
+  {
+    "id": "R03",
+    "mode": "self",
+    "text": "What was the best thing about this week, even a tiny one?"
+  },
+  {
+    "id": "R04",
+    "mode": "guessOther",
+    "text": "What score would I give my day, from 1 to 10? Then I'll tell you my real score."
+  },
+  {
+    "id": "R05",
+    "mode": "self",
+    "text": "Is there something you're carrying tonight that you'd like to put down before we start?"
+  },
+  {
+    "id": "R06",
+    "mode": "together",
+    "text": "Breathe together three times, slowly, before the next card."
+  },
+  {
+    "id": "R07",
+    "mode": "self",
+    "text": "Today, when you thought of me, what were you thinking about?"
+  },
+  {
+    "id": "R08",
+    "mode": "self",
+    "text": "What sound, smell or image struck you today?"
+  },
+  {
+    "id": "R09",
+    "mode": "together",
+    "text": "If this evening were a colour, what would it be? Take turns answering."
+  },
+  {
+    "id": "R10",
+    "mode": "self",
+    "text": "What do you need tonight: lightness, depth or just closeness?"
+  },
+  {
+    "id": "R11",
+    "mode": "guessOther",
+    "text": "What am I looking forward to most in the next few days?"
+  },
+  {
+    "id": "R12",
+    "mode": "self",
+    "text": "What did you do today just for yourself?"
+  },
+  {
+    "id": "R13",
+    "mode": "together",
+    "text": "Take turns sharing a small moment from this week that the other person doesn't know about."
+  },
+  {
+    "id": "R14",
+    "mode": "self",
+    "text": "How is your body feeling right now: tired, tense or relaxed?"
+  },
+  {
+    "id": "R15",
+    "mode": "together",
+    "text": "Move a little closer. What changes?"
+  },
+  {
+    "id": "R16",
+    "mode": "self",
+    "text": "What was the very first thing you did this morning, as soon as you opened your eyes?"
+  },
+  {
+    "id": "R17",
+    "mode": "together",
+    "text": "Take turns saying one thing you're grateful for today."
+  },
+  {
+    "id": "R18",
+    "mode": "guessOther",
+    "text": "If I could have picked anything at all, what would I have wanted for dinner tonight?"
+  },
+  {
+    "id": "R19",
+    "mode": "self",
+    "text": "What thought stayed with you most today?"
+  },
+  {
+    "id": "R20",
+    "mode": "together",
+    "text": "Tell each other about a small embarrassing moment from this week."
+  },
+  {
+    "id": "R21",
+    "mode": "self",
+    "text": "If tomorrow were a day off, how would you start it?"
+  },
+  {
+    "id": "R22",
+    "mode": "guessOther",
+    "text": "What song has been stuck in my head lately?"
+  },
+  {
+    "id": "R23",
+    "mode": "self",
+    "text": "Did someone suddenly come to mind today?"
+  },
+  {
+    "id": "R24",
+    "mode": "together",
+    "text": "Take turns saying one thing you noticed about the other person today."
+  },
+  {
+    "id": "R25",
+    "mode": "self",
+    "text": "Right now, would you rather be at the beach, in the mountains or exactly here?"
+  },
+  {
+    "id": "R26",
+    "mode": "guessOther",
+    "text": "What gave me the most energy this week, and what drained it?"
+  },
+  {
+    "id": "R27",
+    "mode": "self",
+    "text": "What small thing would you like to do together this weekend?"
+  },
+  {
+    "id": "R28",
+    "mode": "together",
+    "text": "Dim a light, get comfortable and say together: “Okay, we're here.”"
+  },
+  {
+    "id": "R29",
+    "mode": "self",
+    "text": "What have you learnt in the last few days, even something trivial?"
+  },
+  {
+    "id": "R30",
+    "mode": "together",
+    "text": "Take turns choosing one word to bring into this evening."
+  },
+  {
+    "id": "R31",
+    "mode": "self",
+    "text": "What made you lose your patience today, even just for a moment?"
+  },
+  {
+    "id": "R32",
+    "mode": "together",
+    "text": "Take turns: what's the weather like inside you — sun, clouds, rain or wind?"
+  },
+  {
+    "id": "R33",
+    "mode": "guessOther",
+    "text": "What did I want to do today but didn't?"
+  },
+  {
+    "id": "R34",
+    "mode": "self",
+    "text": "What's the last message you were happy to receive?"
+  },
+  {
+    "id": "R35",
+    "mode": "together",
+    "text": "Choose a background song for this evening together."
+  },
+  {
+    "id": "R36",
+    "mode": "self",
+    "text": "If you'd had an extra hour today, how would you have used it?"
+  },
+  {
+    "id": "R37",
+    "mode": "guessOther",
+    "text": "What small thing would put me in a good mood tomorrow morning?"
+  },
+  {
+    "id": "R38",
+    "mode": "self",
+    "text": "What have you seen or read recently that's stuck with you?"
+  },
+  {
+    "id": "R39",
+    "mode": "together",
+    "text": "Take turns making a tiny wish for the week ahead."
+  },
+  {
+    "id": "R40",
+    "mode": "self",
+    "text": "What was the calmest moment of your day?"
+  },
+  {
+    "id": "R41",
+    "mode": "guessOther",
+    "text": "What do you think I'd like to talk about tonight?"
+  },
+  {
+    "id": "R42",
+    "mode": "self",
+    "text": "Is there something you put off today that's still on your mind?"
+  },
+  {
+    "id": "R43",
+    "mode": "together",
+    "text": "Tell each other the strangest thing you heard someone say this week."
+  },
+  {
+    "id": "R44",
+    "mode": "self",
+    "text": "What season do you feel like, at this point in your life?"
+  },
+  {
+    "id": "R45",
+    "mode": "guessOther",
+    "text": "What's the last dream I told you about?"
+  },
+  {
+    "id": "R46",
+    "mode": "self",
+    "text": "Which moment of today would you go back to, if you could?"
+  },
+  {
+    "id": "R47",
+    "mode": "together",
+    "text": "Take turns naming one thing you're leaving outside the door tonight."
+  },
+  {
+    "id": "R48",
+    "mode": "self",
+    "text": "Was there a smell or taste today that made you think of home?"
+  },
+  {
+    "id": "R49",
+    "mode": "guessOther",
+    "text": "What made me laugh the most in the last few days?"
+  },
+  {
+    "id": "R50",
+    "mode": "together",
+    "text": "Take your shoes off, get comfortable and look at each other for a moment before you begin."
+  }
+]
