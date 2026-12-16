@@ -333,40 +333,73 @@ function base64ToBytes(base64Text) {
 }
 
 /**
- * Attiva le notifiche su questo telefono:
+ * Aspetta una "promessa" al massimo per un certo tempo.
+ * Se non arriva risposta in tempo, si ferma con un errore invece di restare bloccata.
+ * @param {Promise} promise - l'operazione da aspettare
+ * @param {number} seconds - quanti secondi aspettare al massimo
+ * @param {string} message - il messaggio da mostrare se il tempo scade
+ */
+function waitAtMost(promise, seconds, message) {
+  return new Promise(function (resolve, reject) {
+    const timer = setTimeout(function () {
+      reject(new Error(message));
+    }, seconds * 1000);
+    promise.then(
+      function (value) { clearTimeout(timer); resolve(value); },
+      function (error) { clearTimeout(timer); reject(error); }
+    );
+  });
+}
+
+/**
+ * Attiva le notifiche su questo telefono, in 3 passi:
  * 1. chiede il permesso (il telefono mostra "Consenti notifiche?");
  * 2. il browser crea un "indirizzo" a cui mandare le notifiche;
  * 3. lo salviamo su Supabase, così la funzione luna-notifica-richiesta sa dove mandarle.
+ * @param {function} [onStep] - viene chiamata con il testo del passo in corso,
+ *                              così sullo schermo si vede a che punto siamo
  */
-async function enablePushNotifications() {
-  const permission = await Notification.requestPermission();
+async function enablePushNotifications(onStep) {
+  const showStep = onStep || function () {};
+
+  // Passo 1: il permesso. Su alcuni telefoni la domanda appare piccola,
+  // in alto vicino all'indirizzo: se nessuno risponde, dopo 60 secondi ci fermiamo.
+  showStep(t("1 di 3 · Chiedo il permesso: rispondi \"Consenti\" (a volte la domanda è in alto, piccola)"));
+  const permission = await waitAtMost(Notification.requestPermission(), 60,
+    t("Il telefono non ha mostrato la domanda sul permesso. Prova dalle impostazioni del browser: Notifiche → consenti per questo sito."));
   if (permission !== "granted") {
-    throw new Error("Permesso per le notifiche non concesso");
+    throw new Error(t("Permesso per le notifiche non concesso (si può cambiare nelle impostazioni del browser)"));
   }
 
-  const registration = await navigator.serviceWorker.ready;
+  // Passo 2: l'indirizzo per le notifiche
+  showStep(t("2 di 3 · Preparo il telefono…"));
+  const registration = await waitAtMost(navigator.serviceWorker.ready, 15,
+    t("L'app non è pronta. Chiudi Luna del tutto, riaprila e riprova."));
   let subscription = await registration.pushManager.getSubscription();
   if (!subscription) {
-    subscription = await registration.pushManager.subscribe({
+    subscription = await waitAtMost(registration.pushManager.subscribe({
       userVisibleOnly: true,
       applicationServerKey: base64ToBytes(PUSH_PUBLIC_KEY),
-    });
+    }), 30, t("Il telefono non ha risposto mentre attivavo le notifiche. Riprova tra poco."));
   }
 
+  // Passo 3: salviamo l'indirizzo su Supabase
+  showStep(t("3 di 3 · Salvo su Luna…"));
   const details = subscription.toJSON();
   const headers = await authorizedHeaders();
   // "resolution=merge-duplicates": se questo telefono era già salvato, lo aggiorna
   headers.Prefer = "resolution=merge-duplicates";
-  const response = await fetch(SUPABASE_URL + "/rest/v1/luna_push_subscriptions?on_conflict=endpoint", {
+  const response = await waitAtMost(fetch(SUPABASE_URL + "/rest/v1/luna_push_subscriptions?on_conflict=endpoint", {
     method: "POST",
     headers: headers,
     body: JSON.stringify({
-      email: readSession().email,
+      // in minuscolo, come lo controlla la regola del database
+      email: (readSession().email || "").toLowerCase(),
       endpoint: details.endpoint,
       p256dh: details.keys.p256dh,
       auth: details.keys.auth,
     }),
-  });
+  }), 20, t("Supabase non ha risposto. Controlla la connessione e riprova."));
   if (!response.ok) {
     throw new Error(await readErrorMessage(response));
   }

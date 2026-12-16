@@ -1936,7 +1936,10 @@ async function onEnableNotifications() {
   const status = document.getElementById("notificationsStatus");
   status.textContent = t("Attivo le notifiche…");
   try {
-    await enablePushNotifications(); // cloud.js
+    // cloud.js: a ogni passo scriviamo sullo schermo a che punto siamo
+    await enablePushNotifications(function (stepText) {
+      status.textContent = stepText;
+    });
   } catch (error) {
     status.textContent = t("Notifiche non attivate: ") + error.message;
     return;

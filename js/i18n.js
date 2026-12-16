@@ -306,6 +306,14 @@ const EN = {
   "Luna": "Luna",
   "✦ Work in progress": "✦ Work in progress",
   "Legenda": "Legend",
+  "1 di 3 · Chiedo il permesso: rispondi \"Consenti\" (a volte la domanda è in alto, piccola)": "1 of 3 · Asking for permission: tap \"Allow\" (sometimes the question is small, at the top)",
+  "Il telefono non ha mostrato la domanda sul permesso. Prova dalle impostazioni del browser: Notifiche → consenti per questo sito.": "The phone didn't show the permission question. Try from the browser settings: Notifications → allow for this site.",
+  "Permesso per le notifiche non concesso (si può cambiare nelle impostazioni del browser)": "Notification permission not granted (you can change it in the browser settings)",
+  "2 di 3 · Preparo il telefono…": "2 of 3 · Getting the phone ready…",
+  "L'app non è pronta. Chiudi Luna del tutto, riaprila e riprova.": "The app isn't ready. Close Luna completely, reopen it and try again.",
+  "Il telefono non ha risposto mentre attivavo le notifiche. Riprova tra poco.": "The phone didn't respond while turning on notifications. Try again shortly.",
+  "3 di 3 · Salvo su Luna…": "3 of 3 · Saving to Luna…",
+  "Supabase non ha risposto. Controlla la connessione e riprova.": "Supabase didn't respond. Check your connection and try again.",
   "Lingua": "Language",
   "🌐 Lingua: Italiano": "🌐 Language: English"
 };
