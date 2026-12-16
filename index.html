@@ -48,9 +48,75 @@
       <button id="buttonOpenFavorites" class="button">Preferite</button>
       <button id="buttonOpenTutorial" class="button button--ghost">Come si gioca</button>
       <button class="button button--ghost" data-target="screenSettings">⚙️ Impostazioni</button>
+      <!-- Solo per l'amministratrice: chi è dentro e chi chiede di entrare.
+           "hidden" finché cloud.js non conferma che sei l'amministratrice.
+           Il pallino (guestsBadge) dice quante richieste aspettano una risposta. -->
+      <button id="buttonOpenGuests" class="button button--ghost" hidden>
+        👥 Invitati <span id="guestsBadge" class="guestsBadge" hidden></span>
+      </button>
     </div>
       <!-- Chi ha fatto Luna: tutti i diritti riservati (vedi il file LICENSE) -->
     <p class="copyright">© 2026 Luna · Tutti i diritti riservati</p>
+  </section>
+
+  <!--
+    ACCESSO
+    Luna è su invito: per vedere le carte bisogna entrare con la propria email.
+    Passo 1: scrivi l'email → ti arriva un codice di 6 cifre.
+    Passo 2: scrivi il codice → sei dentro.
+    La logica sta in js/script.js (onSendCode, onVerifyCode) e in js/cloud.js.
+  -->
+  <section id="screenLogin" class="screen">
+    <img class="homeLogo" src="icons/logo.svg" alt="">
+    <h1 class="appTitle">Luna</h1>
+    <p class="listIntro">Luna è un gioco su invito. Entra con la tua email: ti mandiamo un codice di 6 cifre.</p>
+
+    <!-- Passo 1: l'email -->
+    <div id="loginStepEmail" class="loginStep">
+      <input id="loginEmail" class="nameInput" type="email" autocomplete="email" inputmode="email" placeholder="La tua email">
+      <button id="buttonSendCode" class="button button--primary">Mandami il codice</button>
+    </div>
+
+    <!-- Passo 2: il codice (compare dopo aver mandato l'email) -->
+    <div id="loginStepCode" class="loginStep" hidden>
+      <p id="loginCodeHint" class="listIntro"></p>
+      <input id="loginCode" class="nameInput loginCodeInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Codice di 6 cifre">
+      <button id="buttonVerifyCode" class="button button--primary">Entra</button>
+      <button id="buttonChangeEmail" class="button button--ghost button--small">Cambia email</button>
+    </div>
+
+    <!-- Qui scriviamo cosa sta succedendo, o se c'è un errore -->
+    <p id="loginMessage" class="deckStatus" role="status"></p>
+  </section>
+
+  <!--
+    IN ATTESA
+    Chi ha fatto l'accesso ma non è ancora stato accettato vede questa schermata.
+    Lisa riceve una notifica e decide dalla pagina "Invitati".
+  -->
+  <section id="screenWaiting" class="screen">
+    <img class="homeLogo" src="icons/logo.svg" alt="">
+    <h2 id="waitingTitle">Richiesta inviata</h2>
+    <p id="waitingText" class="listIntro">Quando la tua richiesta sarà accolta, potrai iniziare a giocare.</p>
+    <p id="waitingEmail" class="deckStatus"></p>
+    <div class="buttonGroup">
+      <button id="buttonCheckAgain" class="button button--primary">Controlla di nuovo</button>
+      <button id="buttonSignOutWaiting" class="button button--ghost">Esci</button>
+    </div>
+  </section>
+
+  <!--
+    INVITATI (solo per l'amministratrice)
+    L'elenco lo disegna renderGuestsList() in js/script.js.
+  -->
+  <section id="screenGuests" class="screen screen--list">
+    <h2>Invitati</h2>
+    <p class="listIntro">Chi chiede di entrare compare qui. Accetta o rifiuta: solo chi accetti vede le carte.</p>
+    <!-- Le notifiche: per sapere subito quando qualcuno chiede di entrare -->
+    <button id="buttonEnableNotifications" class="button button--outline">🔔 Avvisami quando qualcuno chiede di entrare</button>
+    <p id="notificationsStatus" class="deckStatus"></p>
+    <div id="guestsList" class="cardList"></div>
+    <button class="button button--ghost" data-target="screenHome">Indietro</button>
   </section>
 
   <!-- SCHERMATA 2: Scelta dei colori -->
@@ -195,6 +261,12 @@
       <button id="settingsLanguage" class="button button--outline">🌐 Lingua: Italiano</button>
     </div>
 
+    <!-- L'account: l'email usata per entrare, e il pulsante per uscire -->
+    <div class="accountBox">
+      <p id="accountEmail" class="listIntro"></p>
+      <button id="buttonSignOut" class="button button--ghost button--small">Esci da questo telefono</button>
+    </div>
+
     <!-- La zona delicata: separata e in fondo, per non toccarla per sbaglio -->
     <div class="dangerZone">
       <p class="dangerTitle">Zona delicata</p>
@@ -285,6 +357,8 @@
        Con "defer" vengono eseguiti esattamente in questo ordine. -->
   <!-- i18n.js per primo: le lingue servono a tutti gli altri file -->
   <script src="js/i18n.js" defer></script>
+  <!-- cloud.js: il collegamento con Supabase (accesso e carte). Serve a gameEngine.js -->
+  <script src="js/cloud.js" defer></script>
   <script src="js/gameEngine.js" defer></script>
   <script src="js/storage.js" defer></script>
   <script src="js/ui.js" defer></script>

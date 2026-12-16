@@ -17,7 +17,7 @@
 
 // Il nome della "scatola" dove teniamo le copie.
 // Se un giorno serve buttare via tutte le copie vecchie, basta cambiare v1 in v2.
-const CACHE_NAME = "luna-v32"; // v32: legenda della guida in un riquadro
+const CACHE_NAME = "luna-v33"; // v33: carte su Supabase, accesso su invito, notifiche
 
 // I file indispensabili: li salviamo subito, alla prima apertura,
 // così l'app funziona offline anche se non avete ancora visitato ogni schermata.
@@ -29,17 +29,14 @@ const FILES_TO_CACHE = [
   "./fonts/caveat.ttf",
   "./fonts/sora.ttf",
   "./js/i18n.js",
+  "./js/cloud.js",
   "./js/gameEngine.js",
   "./js/storage.js",
   "./js/ui.js",
   "./js/swipe.js",
   "./js/script.js",
-  "./data/questionCards.json",
-  "./data/warmupCards.json",
-  "./data/bonusCards.json",
-  "./data/en/questionCards.json",
-  "./data/en/warmupCards.json",
-  "./data/en/bonusCards.json",
+  // Le carte NON stanno più qui: arrivano da Supabase e cloud.js
+  // ne salva una copia sul telefono (localStorage) per giocare offline.
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/favicon-32.png",
@@ -106,5 +103,49 @@ self.addEventListener("fetch", function (event) {
         // Niente internet: usiamo la copia salvata
         return caches.match(event.request);
       })
+  );
+});
+
+
+// =========================================================
+// NOTIFICHE
+// Quando Supabase manda una notifica (per esempio "qualcuno vuole entrare
+// in Luna"), il telefono la consegna a questo service worker, anche se
+// l'app è chiusa. Noi la mostriamo.
+// =========================================================
+
+// "push": è arrivata una notifica. Dentro c'è un testo JSON con title, body, url.
+self.addEventListener("push", function (event) {
+  let message = {};
+  try {
+    message = event.data ? event.data.json() : {};
+  } catch (error) {
+    message = { body: event.data ? event.data.text() : "" };
+  }
+  event.waitUntil(
+    self.registration.showNotification(message.title || "Luna", {
+      body: message.body || "",
+      icon: "icons/icon-192.png",
+      badge: "icons/favicon-32.png",
+      data: { url: message.url || "./" },
+    })
+  );
+});
+
+// "notificationclick": la notifica è stata toccata. Apriamo Luna
+// (se è già aperta, la portiamo davanti) alla pagina indicata.
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  const targetUrl = new URL(event.notification.data.url, self.registration.scope).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (openWindows) {
+      for (const client of openWindows) {
+        if ("focus" in client) {
+          client.navigate(targetUrl);
+          return client.focus();
+        }
+      }
+      return self.clients.openWindow(targetUrl);
+    })
   );
 });

@@ -49,9 +49,9 @@ const RECENT_BONUSES_TO_REMEMBER = 20;
  */
 function saveGame() {
   const dataToSave = {
-    players: players,
-    playerNames: playerNames,
-    currentLevel: currentLevel,
+    players,
+    playerNames,
+    currentLevel,
     questionsInCurrentLevel: questionsInCurrentLevel,
     nextDeeperPromptAt: nextDeeperPromptAt,
     usedCardIds: usedCardIds,

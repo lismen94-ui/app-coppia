@@ -52,43 +52,24 @@ const deck = {
 };
 
 /**
- * Legge UN file JSON e restituisce il suo contenuto come dati JavaScript.
- *
- * "async" vuol dire che la funzione fa un'operazione che richiede tempo
- * (leggere un file) e non blocca il resto dell'app mentre aspetta.
- * "await" vuol dire: "aspetta qui finché l'operazione non è finita".
- *
- * @param {string} filePath - il percorso del file, es. "data/questionCards.json"
- * @returns {Promise<Array>} l'array di carte contenuto nel file
- */
-async function loadJsonFile(filePath) {
-  // fetch() chiede il file al server (Live Server, o in futuro il sito online)
-  const response = await fetch(filePath);
-
-  // response.ok è false se il file non esiste o c'è stato un problema
-  if (!response.ok) {
-    // "throw" lancia un errore: lo raccogliamo più sotto con try/catch
-    throw new Error("Non riesco a leggere il file " + filePath);
-  }
-
-  // .json() trasforma il testo del file in veri array e oggetti JavaScript
-  return await response.json();
-}
-
-/**
  * Carica tutti e tre i mazzi e li mette dentro "deck".
+ *
+ * Le carte NON stanno più nei file data/*.json (erano pubblici su GitHub):
+ * arrivano da Supabase, solo per chi è stato accettato.
+ * getCards() sta in cloud.js: con internet le scarica e ne salva una copia
+ * sul telefono; senza internet usa la copia salvata.
+ *
  * @returns {Promise<boolean>} true se è andato tutto bene, false se c'è stato un errore
  */
 async function loadAllCards() {
   // try/catch: "prova a fare questo; se qualcosa va storto, non far crollare l'app,
   // ma esegui il blocco catch".
   try {
-    // Le carte in inglese stanno in data/en/, quelle italiane direttamente in data/
-    // (currentLanguage sta in i18n.js)
-    const folder = currentLanguage === "en" ? "data/en/" : "data/";
-    deck.questions = await loadJsonFile(folder + "questionCards.json");
-    deck.warmups = await loadJsonFile(folder + "warmupCards.json");
-    deck.bonuses = await loadJsonFile(folder + "bonusCards.json");
+    // currentLanguage sta in i18n.js: "it" oppure "en"
+    const cards = await getCards(currentLanguage);
+    deck.questions = cards.questions;
+    deck.warmups = cards.warmups;
+    deck.bonuses = cards.bonuses;
 
     console.log(
       "Carte caricate:",

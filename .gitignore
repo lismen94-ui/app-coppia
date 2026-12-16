@@ -12,3 +12,8 @@ docs/
 AGENTS.md
 
 _prove_caratteri/
+
+# Le carte: restano su questo computer (per scriverle e correggerle)
+# ma NON vanno su GitHub, perché sarebbero leggibili da chiunque.
+# Quelle che usa l'app stanno su Supabase (tabella luna_cards).
+data/

@@ -1448,7 +1448,7 @@ registerServiceWorker();
 
 setupNavigationButtons();
 renderColorPickers();
-prepareDeck();
+startLuna(); // prima controlla l'accesso, poi carica le carte (vedi sotto)
 
 document.getElementById("buttonStartEvening").addEventListener("click", onSetupConfirm);
 document.getElementById("buttonSetupBack").addEventListener("click", onSetupBack);
@@ -1654,6 +1654,316 @@ document.getElementById("buttonEraseData").addEventListener("click", function ()
   );
   if (confirmed) {
     eraseAllData();
+  }
+});
+
+// =========================================================
+// ACCESSO SU INVITO
+// Le funzioni che parlano con Supabase stanno in cloud.js;
+// qui decidiamo QUALE schermata mostrare e cosa fanno i pulsanti.
+// =========================================================
+
+/**
+ * All'avvio decide dove portare la persona:
+ *  - nessun accesso                → schermata di accesso
+ *  - accesso fatto, accettata      → carica le carte e va alla home
+ *  - accesso fatto, in attesa      → schermata "Richiesta inviata"
+ *  - niente internet ma carte salvate → si gioca lo stesso (offline)
+ */
+async function startLuna() {
+  const session = readSession(); // cloud.js
+  if (!session) {
+    showScreen("screenLogin");
+    return;
+  }
+  document.getElementById("accountEmail").textContent = t("Sei dentro come ") + session.email;
+
+  try {
+    const access = await getMyAccessStatus(); // cloud.js
+    if (access.status !== "accepted") {
+      showWaitingScreen(access.status, session.email);
+      return;
+    }
+    // Accettata: se è l'amministratrice, mostriamo il pulsante "Invitati"
+    if (access.isAdmin) {
+      setupGuestsButton();
+    }
+  } catch (error) {
+    // Niente internet (o Supabase non risponde): se le carte sono già
+    // sul telefono si gioca lo stesso, altrimenti torniamo all'accesso
+    console.info("Stato non controllato:", error.message);
+    if (!hasSavedCards(currentLanguage)) {
+      if (!readSession()) {
+        showScreen("screenLogin");
+        return;
+      }
+      showScreen("screenHome");
+      document.getElementById("deckStatus").textContent = t("Serve internet per scaricare le carte la prima volta.");
+      return;
+    }
+  }
+
+  // Se arriviamo dalla schermata di accesso o di attesa, torniamo alla home
+  if (!document.getElementById("screenHome").classList.contains("screen--active")) {
+    showScreen("screenHome");
+  }
+  await prepareDeck();
+  // Se si arriva da una notifica ("#invitati"), apriamo subito la pagina degli invitati
+  if (location.hash === "#invitati" && !document.getElementById("buttonOpenGuests").hidden) {
+    openGuestsScreen();
+  }
+}
+
+/**
+ * La schermata di chi aspetta (o è stato rifiutato).
+ * @param {string} status - "pending" oppure "rejected"
+ * @param {string} email
+ */
+function showWaitingScreen(status, email) {
+  const title = document.getElementById("waitingTitle");
+  const text = document.getElementById("waitingText");
+  if (status === "rejected") {
+    title.textContent = t("Richiesta non accolta");
+    text.textContent = t("Per ora non puoi entrare in Luna. Se pensi sia un errore, scrivi a chi ti ha mandato il link.");
+  } else {
+    title.textContent = t("Richiesta inviata");
+    text.textContent = t("Quando la tua richiesta sarà accolta, potrai iniziare a giocare.");
+  }
+  document.getElementById("waitingEmail").textContent = email;
+  showScreen("screenWaiting");
+}
+
+// ---------- Accesso: passo 1, l'email ----------
+
+async function onSendCode() {
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const message = document.getElementById("loginMessage");
+  // Un controllo semplice: ci deve essere una @ e un punto dopo
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    message.textContent = t("Scrivi un'email valida.");
+    return;
+  }
+  message.textContent = t("Invio il codice…");
+  try {
+    await sendLoginCode(email); // cloud.js
+    document.getElementById("loginStepEmail").hidden = true;
+    document.getElementById("loginStepCode").hidden = false;
+    document.getElementById("loginCodeHint").textContent = t("Abbiamo mandato un codice a ") + email + t(". Controlla anche nello spam.");
+    message.textContent = "";
+    document.getElementById("loginCode").focus();
+  } catch (error) {
+    message.textContent = t("Non riesco a mandare il codice: ") + error.message;
+  }
+}
+
+// ---------- Accesso: passo 2, il codice ----------
+
+async function onVerifyCode() {
+  const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+  const code = document.getElementById("loginCode").value.trim();
+  const message = document.getElementById("loginMessage");
+  if (!/^\d{6}$/.test(code)) {
+    message.textContent = t("Il codice ha 6 cifre.");
+    return;
+  }
+  message.textContent = t("Controllo il codice…");
+  try {
+    await verifyLoginCode(email, code); // cloud.js
+    message.textContent = "";
+    await startLuna(); // ora che siamo dentro, ripartiamo dall'inizio
+  } catch (error) {
+    message.textContent = t("Codice non valido o scaduto. Riprova o fatti mandare un codice nuovo.");
+  }
+}
+
+// Torna al passo 1 per scrivere un'altra email
+function onChangeEmail() {
+  document.getElementById("loginStepCode").hidden = true;
+  document.getElementById("loginStepEmail").hidden = false;
+  document.getElementById("loginCode").value = "";
+  document.getElementById("loginMessage").textContent = "";
+}
+
+// Esce da questo telefono e torna alla schermata di accesso
+function onSignOut() {
+  signOut(); // cloud.js
+  location.hash = "";
+  location.reload();
+}
+
+// ---------- La pagina "Invitati" (solo amministratrice) ----------
+
+/**
+ * Mostra il pulsante "Invitati" sulla home, con il pallino
+ * se ci sono richieste in attesa.
+ */
+async function setupGuestsButton() {
+  const button = document.getElementById("buttonOpenGuests");
+  button.hidden = false;
+  try {
+    const guests = await listGuests(); // cloud.js
+    updateGuestsBadge(guests);
+  } catch (error) {
+    console.info("Elenco invitati non disponibile:", error.message);
+  }
+}
+
+/** Il pallino con il numero di richieste in attesa (sparisce se sono zero). */
+function updateGuestsBadge(guests) {
+  const waiting = guests.filter(function (guest) {
+    return guest.status === "pending";
+  }).length;
+  const badge = document.getElementById("guestsBadge");
+  badge.textContent = waiting;
+  badge.hidden = waiting === 0;
+}
+
+/** Apre la pagina "Invitati" e la riempie. */
+async function openGuestsScreen() {
+  showScreen("screenGuests");
+  updateNotificationsStatus();
+  await renderGuestsList();
+}
+
+/**
+ * Disegna l'elenco: prima chi aspetta (con Accetta / Rifiuta),
+ * poi chi è dentro e chi è stato rifiutato.
+ */
+async function renderGuestsList() {
+  const list = document.getElementById("guestsList");
+  list.textContent = t("Carico l'elenco…");
+  let guests;
+  try {
+    guests = await listGuests();
+  } catch (error) {
+    list.textContent = t("Non riesco a caricare l'elenco. Serve internet.");
+    return;
+  }
+  updateGuestsBadge(guests);
+  list.textContent = "";
+
+  const statusLabels = {
+    pending: t("⏳ In attesa"),
+    accepted: t("✅ Dentro"),
+    rejected: t("🚫 Rifiutato"),
+  };
+
+  guests.forEach(function (guest) {
+    const row = document.createElement("div");
+    row.className = "guestRow";
+
+    // Email e stato. textContent (non innerHTML): le email arrivano da fuori,
+    // e così il browser le scrive come testo semplice, senza eseguirle.
+    const info = document.createElement("div");
+    info.className = "guestInfo";
+    const email = document.createElement("p");
+    email.className = "guestEmail";
+    email.textContent = guest.email;
+    const state = document.createElement("p");
+    state.className = "guestState";
+    state.textContent = guest.is_admin ? t("👑 Amministratrice") : statusLabels[guest.status];
+    info.append(email, state);
+    row.append(info);
+
+    // I pulsanti (mai per l'amministratrice: non può togliersi da sola)
+    if (!guest.is_admin) {
+      const actions = document.createElement("div");
+      actions.className = "guestActions";
+      if (guest.status !== "accepted") {
+        actions.append(makeGuestButton(t("Accetta"), "button--primary", function () {
+          return decideGuest(guest.email, true);
+        }));
+      }
+      if (guest.status === "pending") {
+        actions.append(makeGuestButton(t("Rifiuta"), "button--ghost", function () {
+          return decideGuest(guest.email, false);
+        }));
+      }
+      if (guest.status === "accepted") {
+        actions.append(makeGuestButton(t("Togli"), "button--ghost", function () {
+          return decideGuest(guest.email, false);
+        }));
+      }
+      row.append(actions);
+    }
+    list.append(row);
+  });
+}
+
+/**
+ * Crea un piccolo pulsante per la riga di un invitato.
+ * Quando lo premi esegue l'azione e poi ridisegna l'elenco.
+ */
+function makeGuestButton(label, styleClass, action) {
+  const button = document.createElement("button");
+  button.className = "button button--small " + styleClass;
+  button.textContent = label;
+  button.addEventListener("click", async function () {
+    button.disabled = true;
+    try {
+      await action();
+    } catch (error) {
+      alertSimple(t("Non è andata: ") + error.message);
+    }
+    await renderGuestsList();
+  });
+  return button;
+}
+
+/** Un avviso semplice (usiamo quello del browser). */
+function alertSimple(text) {
+  window.alert(text);
+}
+
+// ---------- Notifiche ----------
+
+/** Scrive sotto il pulsante se le notifiche sono attive su questo telefono. */
+async function updateNotificationsStatus() {
+  const status = document.getElementById("notificationsStatus");
+  const button = document.getElementById("buttonEnableNotifications");
+  if (!arePushNotificationsSupported()) {
+    button.hidden = true;
+    status.textContent = t("Su questo telefono le notifiche non sono disponibili. Installa Luna sulla schermata Home e riprova.");
+    return;
+  }
+  const active = await arePushNotificationsActive();
+  button.hidden = active;
+  status.textContent = active ? t("🔔 Notifiche attive su questo telefono.") : "";
+}
+
+async function onEnableNotifications() {
+  const status = document.getElementById("notificationsStatus");
+  status.textContent = t("Attivo le notifiche…");
+  try {
+    await enablePushNotifications(); // cloud.js
+  } catch (error) {
+    status.textContent = t("Notifiche non attivate: ") + error.message;
+    return;
+  }
+  updateNotificationsStatus();
+}
+
+// ---------- Collegamento dei pulsanti ----------
+document.getElementById("buttonSendCode").addEventListener("click", onSendCode);
+document.getElementById("buttonVerifyCode").addEventListener("click", onVerifyCode);
+document.getElementById("buttonChangeEmail").addEventListener("click", onChangeEmail);
+// "Invio" sulla tastiera fa come il pulsante
+document.getElementById("loginEmail").addEventListener("keydown", function (event) {
+  if (event.key === "Enter") onSendCode();
+});
+document.getElementById("loginCode").addEventListener("keydown", function (event) {
+  if (event.key === "Enter") onVerifyCode();
+});
+document.getElementById("buttonCheckAgain").addEventListener("click", startLuna);
+document.getElementById("buttonSignOutWaiting").addEventListener("click", onSignOut);
+document.getElementById("buttonSignOut").addEventListener("click", onSignOut);
+document.getElementById("buttonOpenGuests").addEventListener("click", openGuestsScreen);
+document.getElementById("buttonEnableNotifications").addEventListener("click", onEnableNotifications);
+// Se Luna è già aperta e si tocca la notifica, cambia solo la parte "#invitati"
+// dell'indirizzo: ce ne accorgiamo qui e apriamo la pagina degli invitati.
+window.addEventListener("hashchange", function () {
+  if (location.hash === "#invitati" && !document.getElementById("buttonOpenGuests").hidden) {
+    openGuestsScreen();
   }
 });
 

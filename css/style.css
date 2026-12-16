@@ -1907,3 +1907,81 @@ h2,
 }
 .guideLegendRow { gap: 10px; }
 .guideLegendRow .guideBadge { width: 22px; height: 22px; font-size: 0.78rem; box-shadow: none; }
+
+/* =========================================================
+   ACCESSO SU INVITO
+   Schermata di accesso, attesa e pagina "Invitati"
+   ========================================================= */
+
+/* I due passi dell'accesso (email, poi codice): uno sotto l'altro, centrati */
+.loginStep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+/* "[hidden]" deve vincere su display: flex, altrimenti il passo nascosto si vedrebbe */
+.loginStep[hidden] {
+  display: none;
+}
+
+/* Il codice: cifre più grandi e distanziate, così si legge bene */
+.loginCodeInput {
+  font-size: 1.4rem;
+  letter-spacing: 0.35em;
+}
+
+/* Il pallino con il numero di richieste in attesa */
+.guestsBadge {
+  display: inline-block;
+  min-width: 22px;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: var(--radiusPill);
+  background: var(--neonAzure);
+  color: #0e1238;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Una riga dell'elenco invitati: email e stato a sinistra, pulsanti a destra */
+.guestRow {
+  display: flex;
+  flex-wrap: wrap;          /* sui telefoni stretti i pulsanti vanno sotto */
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: var(--colorSurface);
+}
+
+.guestInfo {
+  min-width: 0;
+}
+
+.guestEmail {
+  margin: 0;
+  overflow-wrap: anywhere;  /* le email lunghe vanno a capo invece di uscire */
+}
+
+.guestState {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--colorTextSoft);
+}
+
+.guestActions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Nelle Impostazioni: l'email e il pulsante "Esci" */
+.accountBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
