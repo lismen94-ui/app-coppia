@@ -1762,8 +1762,9 @@ async function onVerifyCode() {
   const email = document.getElementById("loginEmail").value.trim().toLowerCase();
   const code = document.getElementById("loginCode").value.trim();
   const message = document.getElementById("loginMessage");
-  if (!/^\d{6}$/.test(code)) {
-    message.textContent = t("Il codice ha 6 cifre.");
+  // Il codice è fatto solo di numeri: Supabase ne manda 8 (accettiamo da 6 a 8)
+  if (!/^\d{6,8}$/.test(code)) {
+    message.textContent = t("Scrivi il codice che hai ricevuto per email (solo numeri).");
     return;
   }
   message.textContent = t("Controllo il codice…");

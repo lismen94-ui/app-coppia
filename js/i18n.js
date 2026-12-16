@@ -42,10 +42,10 @@ const currentLanguage = detectLanguage();
 // Il dizionario: frase italiana → frase inglese
 const EN = {
   // --- Accesso su invito (cloud.js, script.js, index.html) ---
-  "Luna è un gioco su invito. Entra con la tua email: ti mandiamo un codice di 6 cifre.": "Luna is invite-only. Sign in with your email: we'll send you a 6-digit code.",
+  "Luna è un gioco su invito. Entra con la tua email: ti mandiamo un codice.": "Luna is invite-only. Sign in with your email: we'll send you a code.",
   "La tua email": "Your email",
   "Mandami il codice": "Send me the code",
-  "Codice di 6 cifre": "6-digit code",
+  "Il codice dell'email": "The code from the email",
   "Entra": "Sign in",
   "Cambia email": "Change email",
   "Scrivi un'email valida.": "Please enter a valid email.",
@@ -53,7 +53,7 @@ const EN = {
   "Abbiamo mandato un codice a ": "We sent a code to ",
   ". Controlla anche nello spam.": ". Check your spam folder too.",
   "Non riesco a mandare il codice: ": "I couldn't send the code: ",
-  "Il codice ha 6 cifre.": "The code has 6 digits.",
+  "Scrivi il codice che hai ricevuto per email (solo numeri).": "Type the code you received by email (numbers only).",
   "Controllo il codice…": "Checking the code…",
   "Codice non valido o scaduto. Riprova o fatti mandare un codice nuovo.": "Invalid or expired code. Try again or ask for a new one.",
   "Richiesta inviata": "Request sent",

@@ -62,14 +62,14 @@
   <!--
     ACCESSO
     Luna è su invito: per vedere le carte bisogna entrare con la propria email.
-    Passo 1: scrivi l'email → ti arriva un codice di 6 cifre.
+    Passo 1: scrivi l'email → ti arriva un codice numerico (Supabase lo manda di 8 cifre).
     Passo 2: scrivi il codice → sei dentro.
     La logica sta in js/script.js (onSendCode, onVerifyCode) e in js/cloud.js.
   -->
   <section id="screenLogin" class="screen">
     <img class="homeLogo" src="icons/logo.svg" alt="">
     <h1 class="appTitle">Luna</h1>
-    <p class="listIntro">Luna è un gioco su invito. Entra con la tua email: ti mandiamo un codice di 6 cifre.</p>
+    <p class="listIntro">Luna è un gioco su invito. Entra con la tua email: ti mandiamo un codice.</p>
 
     <!-- Passo 1: l'email -->
     <div id="loginStepEmail" class="loginStep">
@@ -80,7 +80,7 @@
     <!-- Passo 2: il codice (compare dopo aver mandato l'email) -->
     <div id="loginStepCode" class="loginStep" hidden>
       <p id="loginCodeHint" class="listIntro"></p>
-      <input id="loginCode" class="nameInput loginCodeInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Codice di 6 cifre">
+      <input id="loginCode" class="nameInput loginCodeInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Il codice dell'email">
       <button id="buttonVerifyCode" class="button button--primary">Entra</button>
       <button id="buttonChangeEmail" class="button button--ghost button--small">Cambia email</button>
     </div>
