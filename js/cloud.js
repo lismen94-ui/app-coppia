@@ -362,13 +362,25 @@ function waitAtMost(promise, seconds, message) {
 async function enablePushNotifications(onStep) {
   const showStep = onStep || function () {};
 
-  // Passo 1: il permesso. Su alcuni telefoni la domanda appare piccola,
-  // in alto vicino all'indirizzo: se nessuno risponde, dopo 60 secondi ci fermiamo.
+  // Passo 1: il permesso.
+  // Se è già stato dato (anche a mano, dalle impostazioni del telefono)
+  // non lo chiediamo di nuovo: andiamo avanti subito.
   showStep(t("1 di 3 · Chiedo il permesso: rispondi \"Consenti\" (a volte la domanda è in alto, piccola)"));
-  const permission = await waitAtMost(Notification.requestPermission(), 60,
-    t("Il telefono non ha mostrato la domanda sul permesso. Prova dalle impostazioni del browser: Notifiche → consenti per questo sito."));
+  let permission = Notification.permission;
+  if (permission === "default") {
+    // Alcuni browser rispondono con una "promessa", altri chiamano una funzione:
+    // gestiamo tutti e due i modi. Se non risponde, dopo 30 secondi ci fermiamo.
+    permission = await waitAtMost(new Promise(function (resolve) {
+      const answer = Notification.requestPermission(resolve);
+      if (answer && answer.then) {
+        answer.then(resolve);
+      }
+    }), 30, t("Il telefono non ha mostrato la domanda sul permesso. Prova dalle impostazioni del browser: Notifiche → consenti per questo sito.") +
+      " [" + Notification.permission + "]");
+  }
   if (permission !== "granted") {
-    throw new Error(t("Permesso per le notifiche non concesso (si può cambiare nelle impostazioni del browser)"));
+    throw new Error(t("Permesso per le notifiche non concesso (si può cambiare nelle impostazioni del browser)") +
+      " [" + permission + "]");
   }
 
   // Passo 2: l'indirizzo per le notifiche
